@@ -1,0 +1,98 @@
+{
+  "tested_python": "3.12.13",
+  "direct_dependencies": [
+    "matplotlib"
+  ],
+  "packages": {
+    "matplotlib": {
+      "name": "matplotlib",
+      "version": "3.11.1",
+      "requires_python": ">=3.11",
+      "requires": [
+        "contourpy>=1.0.1",
+        "cycler>=0.10",
+        "fonttools>=4.28.2",
+        "kiwisolver>=1.3.1",
+        "numpy>=1.25",
+        "packaging>=20.0",
+        "pillow>=9",
+        "pyparsing>=3",
+        "python-dateutil>=2.7"
+      ]
+    },
+    "python-dateutil": {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "requires_python": "!=3.0.*,!=3.1.*,!=3.2.*,>=2.7",
+      "requires": [
+        "six>=1.5"
+      ]
+    },
+    "six": {
+      "name": "six",
+      "version": "1.17.0",
+      "requires_python": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*",
+      "requires": []
+    },
+    "pyparsing": {
+      "name": "pyparsing",
+      "version": "3.3.2",
+      "requires_python": ">=3.9",
+      "requires": []
+    },
+    "pillow": {
+      "name": "pillow",
+      "version": "12.3.0",
+      "requires_python": ">=3.10",
+      "requires": []
+    },
+    "packaging": {
+      "name": "packaging",
+      "version": "26.0",
+      "requires_python": ">=3.8",
+      "requires": []
+    },
+    "numpy": {
+      "name": "numpy",
+      "version": "1.26.4",
+      "requires_python": ">=3.9",
+      "requires": []
+    },
+    "kiwisolver": {
+      "name": "kiwisolver",
+      "version": "1.5.0",
+      "requires_python": ">=3.10",
+      "requires": []
+    },
+    "fonttools": {
+      "name": "fonttools",
+      "version": "4.63.0",
+      "requires_python": ">=3.10",
+      "requires": []
+    },
+    "cycler": {
+      "name": "cycler",
+      "version": "0.12.1",
+      "requires_python": ">=3.8",
+      "requires": []
+    },
+    "contourpy": {
+      "name": "contourpy",
+      "version": "1.3.3",
+      "requires_python": ">=3.11",
+      "requires": [
+        "numpy>=1.25"
+      ]
+    }
+  },
+  "standard_library": [
+    "collections.abc",
+    "numbers",
+    "math",
+    "argparse",
+    "json",
+    "pathlib"
+  ],
+  "other_skills_required": false,
+  "wheel_files_included": false
+}

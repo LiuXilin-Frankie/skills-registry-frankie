@@ -1,0 +1,22 @@
+{
+  "name": "training-curve-plot",
+  "version": "0.1.0",
+  "description": "Agent skill for clear, comparable ML training curves, with a dependency-free skill installer.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "training-curve-plot": "bin/cli.js" },
+  "engines": { "node": ">=22" },
+  "keywords": ["agent-skill", "training-curves", "matplotlib", "machine-learning", "codex", "claude-code"],
+  "files": [
+    "bin/cli.js", "SKILL.md", "agents/openai.yaml", "scripts/*.py",
+    "examples/demo.json", "examples/preview.png", "examples/preview.svg",
+    "references/input-format.md", "INSTALL.md", "requirements.txt",
+    "requirements-lock-py312.txt", "DEPENDENCIES.json"
+  ],
+  "scripts": {
+    "test": "node --test tests/installer.test.js",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "prepack": "npm test"
+  },
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" }
+}
