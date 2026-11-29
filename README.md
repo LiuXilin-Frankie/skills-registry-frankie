@@ -2,6 +2,12 @@
 
 Personal favorite skills. I want use this open source repo to reflact my own AI work-flows. This README file is not allowed to be edited by AI.
 
+
+## Why I need this
++ insipred by anthropic articals [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) and [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
++ in my mind, `using AI better to increase efficiency much more` and `making AI written code more readable and maintainable` are the same thing.
+
+
 ## AI skill map
 skills in this repo can be dive into the following categories:
 1. research skills:
