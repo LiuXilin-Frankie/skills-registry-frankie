@@ -20,6 +20,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 11. Discover new skills
 12. Capture lessons continuously
 13. Distill shared principles from skills into rules
+14. Hand work off to a fresh agent
 
 ### 1. Maintain agent instruction files
 
@@ -110,9 +111,6 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Example prompt: "Use doc-coauthoring to restructure this options model specification from its existing content. Preserve every requirement, formula, parameter, unit, boundary condition, exception, rationale, and open question. Map original requirements to their new locations, flag conflicts, and run an independent reader check using the tools available in this agent."
 
 ### 10. Audit specification and code consistency
-11. Discover new skills
-12. Capture lessons continuously
-13. Distill shared principles from skills into rules
 
 - Skill: `spec-to-code`.
 - Source: [skills/spec-to-code](skills/spec-to-code/SKILL.md), adapted from Trail of Bits' `spec-to-code-compliance`. [Attribution and changes](skills/spec-to-code/NOTICE.md) record the upstream revision and author, Omar Inuwa.
@@ -128,8 +126,6 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Example prompt: "Use spec-to-code to audit src/model against docs/model-spec.md. Trace formulas, units, information boundaries, fallbacks, and each stated SQL version contract. Report requirement-to-code evidence, undocumented behavior, contradictions, and unchecked scope. Use independent review when available and disclose any fallback. Do not change code or specifications."
 
 ### 11. Discover new skills
-12. Capture lessons continuously
-13. Distill shared principles from skills into rules
 
 - Skill: `find-skills`
 - Source: [vercel-labs/skills](https://github.com/vercel-labs/skills/blob/264925dcddcbb32e38a1f159556ff50d377d2915/skills/find-skills/SKILL.md)
@@ -158,3 +154,12 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Archive rule: By default it reads and edits `~/.claude/rules`, which the archive overwrites. Pass this repository's rules directory instead (`bash ~/.claude/skills/rules-distill/scripts/scan-rules.sh <repo>/instructions/rules`), apply approved changes to `instructions/`, then rebuild and reinstall. Rule files here need the archive's `description` and `globs` frontmatter.
 - Provenance: Same author as `continuous-learning-v2`; see that entry.
 - Example prompt: "Use rules-distill on the installed skills. Compare candidates against this repository's instructions/rules and instructions/global.md, propose changes with evidence, and wait for my approval before editing."
+
+### 14. Hand work off to a fresh agent
+
+- Skill: `handoff-prompt`
+- Source: [skills/handoff-prompt](skills/handoff-prompt/SKILL.md)
+- Use for: Continuing work in a new session, another tool, or a different model; writing the kickoff prompt for a design, implementation, or experiment phase.
+- Workflow: Fill five slots (role and task, read first, settled decisions, deliverables, working rules), look up factual gaps, ask the user only about decisions, draft, then run a cold-read test with a fresh sub-agent or a self-review.
+- Output: One prompt in a code block, in the language the user will use with the next agent. It is saved to a file only on request.
+- Example prompt: "Use handoff-prompt to write the kickoff prompt for a new session that designs the rolling-training pipeline. Design only; list the open decisions."

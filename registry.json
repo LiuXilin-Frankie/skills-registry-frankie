@@ -181,6 +181,18 @@
       }
     },
     {
+      "name": "handoff-prompt",
+      "description": "Write a self-contained kickoff prompt that hands the current work to a fresh agent with no memory of the conversation, checked with a cold-read test.",
+      "source": {
+        "type": "local",
+        "path": "skills/handoff-prompt"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
+      }
+    },
+    {
       "name": "find-skills",
       "description": "Discover and install agent skills when the user asks how to do something, looks for a skill, or wants to extend agent capabilities.",
       "source": {

@@ -104,6 +104,17 @@ def check_registry():
             fail(f"docs/skills.md does not list `{name}`")
 
 
+def check_skill_map():
+    text = (ROOT / "skill_maps.md").read_text(encoding="utf-8")
+    head, sep, body = text.partition("\n### ")
+    listed = re.findall(r"(?m)^(\d+)\. (.+)$", head)
+    sections = re.findall(r"(?m)^### (\d+)\. (.+)$", sep + body)
+    if listed != sections:
+        fail("skill_maps.md: the task list and the section headings differ")
+    if re.search(r"(?m)^\d+\. ", sep + body):
+        fail("skill_maps.md: numbered task-list lines appear below the task list")
+
+
 def check_targets():
     data = json.loads((ROOT / "targets.json").read_text(encoding="utf-8"))
     for target_id, target in data.get("targets", {}).items():
@@ -160,6 +171,7 @@ def main():
     check_layout()
     check_registry()
     check_targets()
+    check_skill_map()
     check_instructions_and_dist()
     if (ROOT / "install" / "install.sh").is_file():
         check_install_scripts()
