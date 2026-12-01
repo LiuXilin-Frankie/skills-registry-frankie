@@ -194,6 +194,37 @@
         "spdx": "MIT",
         "url": "https://github.com/vercel-labs/skills/blob/main/LICENSE"
       }
+    },
+    {
+      "name": "continuous-learning-v2",
+      "description": "Observe Claude Code sessions through hooks, record atomic instincts with confidence scores, and evolve them into skills, commands, or agents; instincts are project-scoped by default.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/affaan-m/ECC",
+        "path": "skills/continuous-learning-v2",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+      },
+      "verifiedAt": "2026-12-01",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
+      },
+      "notes": "Automatic observation needs PreToolUse and PostToolUse hooks in Claude Code settings, which the archive does not manage."
+    },
+    {
+      "name": "rules-distill",
+      "description": "Scan installed skills for principles shared by two or more of them and propose rule-file additions or revisions, applied only after user approval.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/affaan-m/ECC",
+        "path": "skills/rules-distill",
+        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+      },
+      "verifiedAt": "2026-12-01",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
+      }
     }
   ]
 }

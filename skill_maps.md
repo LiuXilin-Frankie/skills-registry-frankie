@@ -18,6 +18,8 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 9. Restructure requirements and design documents
 10. Audit specification and code consistency
 11. Discover new skills
+12. Capture lessons continuously
+13. Distill shared principles from skills into rules
 
 ### 1. Maintain agent instruction files
 
@@ -109,6 +111,8 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 
 ### 10. Audit specification and code consistency
 11. Discover new skills
+12. Capture lessons continuously
+13. Distill shared principles from skills into rules
 
 - Skill: `spec-to-code`.
 - Source: [skills/spec-to-code](skills/spec-to-code/SKILL.md), adapted from Trail of Bits' `spec-to-code-compliance`. [Attribution and changes](skills/spec-to-code/NOTICE.md) record the upstream revision and author, Omar Inuwa.
@@ -124,9 +128,33 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Example prompt: "Use spec-to-code to audit src/model against docs/model-spec.md. Trace formulas, units, information boundaries, fallbacks, and each stated SQL version contract. Report requirement-to-code evidence, undocumented behavior, contradictions, and unchecked scope. Use independent review when available and disclose any fallback. Do not change code or specifications."
 
 ### 11. Discover new skills
+12. Capture lessons continuously
+13. Distill shared principles from skills into rules
 
 - Skill: `find-skills`
 - Source: [vercel-labs/skills](https://github.com/vercel-labs/skills/blob/264925dcddcbb32e38a1f159556ff50d377d2915/skills/find-skills/SKILL.md)
 - Use for: Searching for an existing skill before writing one, following the selection criteria in [AGENTS.md](AGENTS.md).
 - Archive rule: The skill suggests `npx skills add` commands. Do not run them for user-level installs: the archive fully owns the user-level skill directories, so the next install removes anything not in [registry.json](registry.json). Add a chosen skill to the registry and run the installer instead.
 - Example prompt: "Use find-skills to look for a skill that reviews pandas code for look-ahead bias. Recommend candidates, but do not install them."
+
+### 12. Capture lessons continuously
+
+- Skill: `continuous-learning-v2`
+- Source: [affaan-m/ECC](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/continuous-learning-v2/SKILL.md)
+- Use for: Recording corrections, error fixes, and repeated workflows from future Claude Code sessions as confidence-scored instincts, then clustering them into candidate skills or rules. It complements one-off session distillation; it cannot read past sessions.
+- Requirements: Bash, Python 3, and git. Its scripts assume the Claude Code path `~/.claude/skills/continuous-learning-v2/`, so it is effectively Claude Code-only.
+- Archive limit: Observation runs through `PreToolUse` and `PostToolUse` hooks in Claude Code settings. The archive does not manage hooks, so the installed skill stays passive until those hooks are added separately. The background observer, which starts Claude subprocesses and uses API credits, is off by default in `config.json`.
+- Archive rule: Treat evolved skills and promoted instincts as proposals. Move accepted ones into this repository (`skills/`, `instructions/`, or `registry.json`) rather than leaving them in the skill's own data directory, where the archive does not track them.
+- Privacy: Observations, including prompts and tool output with credentials redacted, are stored locally under `~/.local/share/ecc-homunculus/`. Never commit them to this public repository.
+- Provenance: Author [Affaan Mustafa](https://affaanmustafa.com/) describes himself as co-lead of compute trading at Jump Trading after Jump acquired his startup Itô; this is self-reported and not independently verified, and the role concerns compute markets rather than options research.
+- Example prompt: "Use continuous-learning-v2 to show my current instincts for this project and suggest which ones are ready to promote. Do not write any files yet."
+
+### 13. Distill shared principles from skills into rules
+
+- Skill: `rules-distill`
+- Source: [affaan-m/ECC](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/rules-distill/SKILL.md)
+- Use for: Finding principles that recur in two or more installed skills and proposing them as file-type or global rules, with evidence and a verdict per candidate.
+- Requirements: Bash and `jq`; the ability to start sub-agents.
+- Archive rule: By default it reads and edits `~/.claude/rules`, which the archive overwrites. Pass this repository's rules directory instead (`bash ~/.claude/skills/rules-distill/scripts/scan-rules.sh <repo>/instructions/rules`), apply approved changes to `instructions/`, then rebuild and reinstall. Rule files here need the archive's `description` and `globs` frontmatter.
+- Provenance: Same author as `continuous-learning-v2`; see that entry.
+- Example prompt: "Use rules-distill on the installed skills. Compare candidates against this repository's instructions/rules and instructions/global.md, propose changes with evidence, and wait for my approval before editing."
