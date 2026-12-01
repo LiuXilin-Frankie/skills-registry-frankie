@@ -1,6 +1,6 @@
 # Skill Map
 
-This file maps common tasks to the skills used to perform them. For sources, versions, licenses, and installation commands, use [skills.json](skills.json). Follow the [installation workflow](docs/installation.md) when installing or updating skills.
+This file maps common tasks to the skills used to perform them. For sources, pinned versions, and licenses, use [registry.json](registry.json). Follow the [installation workflow](docs/installation.md) when installing or updating skills.
 
 - Use one primary skill per task.
 - Include only frequently performed tasks.
@@ -17,6 +17,7 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 8. Learn and assess quantitative concepts
 9. Restructure requirements and design documents
 10. Audit specification and code consistency
+11. Discover new skills
 
 ### 1. Maintain agent instruction files
 
@@ -49,10 +50,10 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 ### 5. Plot training and evaluation curves
 
 - Skill: `training-curve-plot`
-- Source: [LiuXilin-Frankie/training-curve-plot](https://github.com/LiuXilin-Frankie/training-curve-plot/blob/main/SKILL.md)
+- Source: [skills/training-curve-plot](skills/training-curve-plot/SKILL.md)
 - Use for: Comparing model training runs, experiment sweeps, and Monitor versus validation metrics in quantitative research workflows.
-- Requirements: Python and Matplotlib; Python 3.12 is recommended. Install Python dependencies separately using the upstream [setup instructions](https://github.com/LiuXilin-Frankie/training-curve-plot/blob/main/INSTALL.md#run-the-example).
-- Installation: Uses the `skills` CLI with the GitHub source and does not depend on publication of the upstream npm package.
+- Requirements: Python and Matplotlib; Python 3.12 is recommended. Install Python dependencies separately using the bundled [setup instructions](skills/training-curve-plot/INSTALL.md#run-the-example).
+- Installation: Installed from this repository by the archive installer; it does not depend on publication of the npm package.
 - Notes: Highlights candidates and controls, retains background runs, marks actual selected checkpoints, and exports PNG and SVG. Supply the selection rule and verify matching evaluation samples, windows, horizons, metrics, units, weights, and score/checkpoint sources before comparing baselines. Preserve missing observations as gaps.
 - Data scope: The bundled helper renders supplied local JSON; it does not fetch tracker records, rank models, or select checkpoints. Convert CSV and tracker exports first, and keep training jobs and monitors untouched.
 - Example prompt: "Use training-curve-plot to compare the runs in metrics.json. Highlight model A and its control, mark the supplied selected checkpoints, compare only baselines with matching evaluation contracts, and export PNG and SVG."
@@ -60,9 +61,9 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 ### 6. Document options trading models
 
 - Skill: `quant-trading-model-doc`
-- Source: [LiuXilin-Frankie/quant-trading-model-doc](https://github.com/LiuXilin-Frankie/quant-trading-model-doc/blob/main/SKILL.md)
+- Source: [skills/quant-trading-model-doc](skills/quant-trading-model-doc/SKILL.md)
 - Use for: Writing new options trading model documents, filling documentation gaps, and updating specifications before changing formulas, calibration parameters, data windows, filters, or fallback rules.
-- Requirements: The upstream [requirements](https://github.com/LiuXilin-Frankie/quant-trading-model-doc/blob/main/README.md#requirements) specify Node.js 22.20 or later and npm for installation. The bundled document checker requires Python 3 with no third-party packages. The builder check uses a fresh sub-agent when available, with direct review as the fallback.
+- Requirements: Installed by the archive installer; Node.js is not required. The bundled document checker requires Python 3 with no third-party packages. The builder check uses a fresh sub-agent when available, with direct review as the fallback.
 - Workflow: Read existing code and authoritative documents, distinguish facts from `PROPOSED` values and `TBD` items, and document data contracts, naming, formulas, calibration, information boundaries, deterministic fallbacks, and validation examples. Scale documentation to the change and re-check information boundaries and fallback rules after each change.
 - Approval: Obtain approval of the relevant document in the current conversation before model-affecting changes, unless the user explicitly opts out. Read-only exploration is allowed; a refactor claimed to preserve model output requires a named input sample and matching outputs as evidence.
 - Validation: Run `python3 <installed-skill-directory>/scripts/check_doc.py <model-document.md>`, resolve blocking findings, and review semantic completeness. The checker validates structure and local links; passing does not establish model correctness.
@@ -99,7 +100,7 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 - Use for: Co-authoring and reorganizing requirements, technical specifications, research plans, and decision documents after repeated edits. Use `writing-for-agents` for agent instructions and `quant-trading-model-doc` for defining or validating model-specific contracts.
 - Workflow: Gather existing context, establish a document structure, refine sections through targeted edits, and test the result with an independent reader for ambiguity, assumptions, contradictions, and missing context. For restructuring, use the existing document as the baseline and scope brainstorming and new content to the user's request.
 - Requirements: No required skill dependencies or bundled executable scripts. External document connectors are optional for local Markdown work.
-- Compatibility: The registry installer targets GitHub Copilot, Codex, Claude Code, and Cursor. Map upstream `create_file` and `str_replace` references to the active agent's file creation and targeted editing tools. Use local Markdown when artifacts are unavailable. Compatibility was reviewed at the source and installation-mechanism level; the workflow has not been tested end to end in all four agents.
+- Compatibility: The archive installs it for Claude Code, Codex, GitHub Copilot, and Google Antigravity. Map upstream `create_file` and `str_replace` references to the active agent's file creation and targeted editing tools. Use local Markdown when artifacts are unavailable. Compatibility was reviewed at the source level for an earlier target set (Claude Code, Codex, Copilot, Cursor); the workflow has not been tested end to end in any agent, and Antigravity has not been reviewed.
 - Reader testing: Use a fresh sub-agent with only the document and reader questions when available. Otherwise use the upstream manual fallback with a separate, fresh conversation. Report deferred reader testing explicitly; self-review is not independent reader testing.
 - Preservation requirements (project-specific, not an upstream guarantee): Inventory the original requirements and map each to its new location. Preserve formulas, parameter values, units, constraints, information boundaries, exceptions, rationale, and unresolved items. Merge only semantically equivalent duplicates; list conflicts without silently choosing a requirement. Preserve intended requirements even when current code does not implement them. Verify coverage after restructuring and report unresolved omissions or meaning changes.
 - Scope: Document organization and reader comprehension do not establish model correctness. Structural cleanup must preserve model semantics; changes to formulas, calibration, filters, or fallback rules belong to the model documentation workflow.
@@ -107,12 +108,13 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 - Example prompt: "Use doc-coauthoring to restructure this options model specification from its existing content. Preserve every requirement, formula, parameter, unit, boundary condition, exception, rationale, and open question. Map original requirements to their new locations, flag conflicts, and run an independent reader check using the tools available in this agent."
 
 ### 10. Audit specification and code consistency
+11. Discover new skills
 
 - Skill: `spec-to-code`.
-- Source: [LiuXilin-Frankie/spec-to-code](https://github.com/LiuXilin-Frankie/spec-to-code/blob/main/SKILL.md), adapted from Trail of Bits' `spec-to-code-compliance`. [Attribution and changes](https://github.com/LiuXilin-Frankie/spec-to-code/blob/main/NOTICE.md) record the upstream revision and author, Omar Inuwa.
+- Source: [skills/spec-to-code](skills/spec-to-code/SKILL.md), adapted from Trail of Bits' `spec-to-code-compliance`. [Attribution and changes](skills/spec-to-code/NOTICE.md) record the upstream revision and author, Omar Inuwa.
 - Use for: Auditing authoritative model specifications, design documents, or SQL version contracts against a scoped implementation. Use `code-review` for routine change-based reviews and `doc-coauthoring` for restructuring documents.
 - Requirements: Ordinary file reading, search, and report output. All required prompts, references, and the optional validator are bundled in the skill directory. No external plugin workflow, registered checker agent, or other skill is required. Python 3 is optional for standard-library record validation; manual checking is the documented fallback.
-- Compatibility: Project-scoped copy installation was verified in an empty temporary project for GitHub Copilot, Codex, Claude Code, and Cursor, including required files and lockfile. Full audits have not been tested end to end in all four applications. Basic mode is the portable baseline; independent mode requires permitted fresh subagents in the active host. See [validation evidence](https://github.com/LiuXilin-Frankie/spec-to-code/blob/main/VALIDATION.md).
+- Compatibility: Before the move into this repository, project-scoped installation was verified for GitHub Copilot, Codex, Claude Code, and Cursor. Full audits have not been tested end to end in any application, and Antigravity has not been tested. Basic mode is the portable baseline; independent mode requires permitted fresh subagents in the active host. See [validation evidence](skills/spec-to-code/VALIDATION.md).
 - Workflow: Inventory authoritative documents and code versions, quote individually checkable requirements, trace enforcement and exceptions, inspect consequential undocumented behavior, and report requirement-to-code evidence. Preserve unchecked items and unreadable documents rather than silently capping coverage.
 - Independent review: Use a fresh checker per requirement and fresh code/specification refuters for divergences when supported. Otherwise perform sequential basic review and label findings as not independently verified. This adaptation does not reproduce the upstream plugin's runtime-enforced orchestration or response schemas.
 - Outputs: `REPORT.md`, `records.json`, and per-requirement analyses in a new non-conflicting audit directory. Run `python3 <installed-skill-directory>/scripts/validate_report.py <audit-output>/records.json` when Python is available. It validates record structure, declared reviewer separation, and coverage accounting; it cannot establish code correctness, actual reviewer independence, or execution truth.
@@ -120,3 +122,11 @@ This file maps common tasks to the skills used to perform them. For sources, ver
 - Review boundary: Produce findings without changing code or specifications. Preserve desired but unimplemented requirements and surface conflicting documents. Model-affecting repairs follow the project's approval rules and `quant-trading-model-doc` workflow. Agreement between documentation and code does not establish numerical correctness.
 - License: CC-BY-SA-4.0 for the adaptation, with upstream attribution retained. The metadata-only registry remains MIT.
 - Example prompt: "Use spec-to-code to audit src/model against docs/model-spec.md. Trace formulas, units, information boundaries, fallbacks, and each stated SQL version contract. Report requirement-to-code evidence, undocumented behavior, contradictions, and unchecked scope. Use independent review when available and disclose any fallback. Do not change code or specifications."
+
+### 11. Discover new skills
+
+- Skill: `find-skills`
+- Source: [vercel-labs/skills](https://github.com/vercel-labs/skills/blob/264925dcddcbb32e38a1f159556ff50d377d2915/skills/find-skills/SKILL.md)
+- Use for: Searching for an existing skill before writing one, following the selection criteria in [AGENTS.md](AGENTS.md).
+- Archive rule: The skill suggests `npx skills add` commands. Do not run them for user-level installs: the archive fully owns the user-level skill directories, so the next install removes anything not in [registry.json](registry.json). Add a chosen skill to the registry and run the installer instead.
+- Example prompt: "Use find-skills to look for a skill that reviews pandas code for look-ahead bias. Recommend candidates, but do not install them."
