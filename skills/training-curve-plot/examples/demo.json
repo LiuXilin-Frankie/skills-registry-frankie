@@ -1,0 +1,287 @@
+{
+  "title": "Training curves | synthetic demonstration",
+  "xlabel": "Training exposure per model (million examples)",
+  "ylabel": "Validation score (%)",
+  "x_scale": 1000000,
+  "contract": {
+    "population": "synthetic-demo",
+    "metric": "validation_score",
+    "unit": "percent",
+    "evaluation_scope": "full-validation",
+    "weighting": "uniform-demo"
+  },
+  "series": [
+    {
+      "id": "candidate-A",
+      "label": "candidate-A",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        10,
+        24,
+        39,
+        55,
+        64,
+        71,
+        69
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#2563eb",
+      "linestyle": "-",
+      "selected_x": 120000000
+    },
+    {
+      "id": "candidate-B",
+      "label": "candidate-B",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        12,
+        22,
+        35,
+        50,
+        66,
+        73,
+        75
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#059669",
+      "linestyle": "--",
+      "selected_x": 140000000
+    },
+    {
+      "id": "control",
+      "label": "control",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        14,
+        27,
+        43,
+        55,
+        62,
+        58,
+        51
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#dc2626",
+      "linestyle": "-",
+      "selected_x": 100000000
+    },
+    {
+      "id": "candidate-C",
+      "label": "candidate-C",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        9,
+        18,
+        28,
+        37,
+        46,
+        54,
+        55
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#d97706",
+      "linestyle": "-",
+      "selected_x": 140000000
+    },
+    {
+      "id": "background-1",
+      "label": "background-1",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        15,
+        25,
+        30,
+        33,
+        35,
+        34,
+        29
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#64748b",
+      "linestyle": "-"
+    },
+    {
+      "id": "background-2",
+      "label": "background-2",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        7,
+        15,
+        null,
+        28,
+        32,
+        35,
+        34
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#64748b",
+      "linestyle": "-"
+    },
+    {
+      "id": "background-3",
+      "label": "background-3",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        18,
+        25,
+        36,
+        47,
+        50,
+        48,
+        41
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#64748b",
+      "linestyle": "-"
+    },
+    {
+      "id": "background-4",
+      "label": "background-4",
+      "x": [
+        20000000,
+        40000000,
+        60000000,
+        80000000,
+        100000000,
+        120000000,
+        140000000
+      ],
+      "y": [
+        10,
+        17,
+        21,
+        30,
+        36,
+        39,
+        37
+      ],
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      },
+      "color": "#64748b",
+      "linestyle": "-"
+    }
+  ],
+  "highlights": [
+    "candidate-A",
+    "candidate-B",
+    "control",
+    "candidate-C"
+  ],
+  "baselines": [
+    {
+      "label": "Frozen demo baseline: 50%",
+      "value": 50,
+      "contract": {
+        "population": "synthetic-demo",
+        "metric": "validation_score",
+        "unit": "percent",
+        "evaluation_scope": "full-validation",
+        "weighting": "uniform-demo"
+      }
+    }
+  ],
+  "footer": "Synthetic data only. Selected checkpoints are supplied explicitly. Missing validation points break the line."
+}

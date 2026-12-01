@@ -1,0 +1,2 @@
+# Direct plotting dependency; Python 3.12 recommended.
+matplotlib==3.11.1
