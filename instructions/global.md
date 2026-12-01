@@ -13,6 +13,15 @@ HTML comments are stripped. If nothing remains, no instructions file is installe
 - For method or design choices, base recommendations on how established firms or widely used open-source projects do it, and cite the sources.
 - Before explaining how a project currently works, check the current code and documents; the user may have changed them since earlier in the conversation.
 
+## Coding
+
+<!-- Adapted from the CLAUDE.md in forrestchang/andrej-karpathy-skills (MIT per its README); condensed and merged with the rules above. -->
+
+- Before implementing, state assumptions. If a request has several plausible readings or something is unclear, name them and ask instead of choosing silently. If a simpler approach exists, say so. Once the user approves a plan, proceed without repeating this.
+- Write the minimum code that solves the problem: no abstraction for single-use code and no handling of impossible cases. If a draft could be much shorter, rewrite it.
+- Keep edits surgical: change only what the request requires, match the existing style, and do not refactor or reformat adjacent code. Mention unrelated dead code instead of deleting it; remove only the imports, variables, and functions your own change made unused.
+- Turn tasks into checkable goals: reproduce a bug with a test before fixing it, and confirm tests pass before and after a refactor. For multi-step work, state a short plan with a check for each step.
+
 ## Communication
 
 - Reply in the language the user writes in.

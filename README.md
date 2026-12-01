@@ -1,6 +1,6 @@
 # Open Skill Registry
 
-Personal favorite skills. I want use this open source repo to reflact my own AI work-flows. This README file is not allowed to be edited by AI.
+My personal harness archive: one source of truth for user-level skills, global instructions, and file-type rules across Claude Code, Codex, Copilot, and Antigravity.
 
 
 ## Why I need this

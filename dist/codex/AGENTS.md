@@ -10,6 +10,15 @@
 - For method or design choices, base recommendations on how established firms or widely used open-source projects do it, and cite the sources.
 - Before explaining how a project currently works, check the current code and documents; the user may have changed them since earlier in the conversation.
 
+## Coding
+
+
+
+- Before implementing, state assumptions. If a request has several plausible readings or something is unclear, name them and ask instead of choosing silently. If a simpler approach exists, say so. Once the user approves a plan, proceed without repeating this.
+- Write the minimum code that solves the problem: no abstraction for single-use code and no handling of impossible cases. If a draft could be much shorter, rewrite it.
+- Keep edits surgical: change only what the request requires, match the existing style, and do not refactor or reformat adjacent code. Mention unrelated dead code instead of deleting it; remove only the imports, variables, and functions your own change made unused.
+- Turn tasks into checkable goals: reproduce a bug with a test before fixing it, and confirm tests pass before and after a refactor. For multi-step work, state a short plan with a check for each step.
+
 ## Communication
 
 - Reply in the language the user writes in.
@@ -32,3 +41,11 @@
 ## Machine safety
 
 - Never stop, restart, or reconfigure the local proxy or VPN client, the system proxy, TUN mode, DNS, routing, or the firewall. The agent's own network connection depends on them.
+
+## File-type rules
+
+Before creating or editing files that match a pattern below, read the rule file. Paths are relative to `$CODEX_HOME`, or `~/.codex` when it is unset.
+
+- `**/*.html`, `**/*.css`: `harness-rules/html-css.md`
+- `**/*.md`: `harness-rules/markdown.md`
+- `**/*.py`: `harness-rules/python.md`
