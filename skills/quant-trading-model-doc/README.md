@@ -4,14 +4,14 @@ An Agent Skill for writing and maintaining options trading model documentation. 
 
 Use it to document a new model, fill gaps in existing documentation, or update documentation when model parameters or logic change.
 
-[Source on GitHub](https://github.com/LiuXilin-Frankie/quant-trading-model-doc)
+[Source on GitHub](https://github.com/LiuXilin-Frankie/skills-registry-frankie/tree/main/skills/quant-trading-model-doc)
 
 ## Installation
 
-Run this command from your project directory:
+This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer, or on its own from your project directory:
 
 ```bash
-npx skills add LiuXilin-Frankie/quant-trading-model-doc
+npx skills add LiuXilin-Frankie/skills-registry-frankie --skill quant-trading-model-doc
 ```
 
 Add `-g` to install at the user level and use the skill across projects.

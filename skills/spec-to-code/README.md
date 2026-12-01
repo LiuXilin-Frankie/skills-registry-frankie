@@ -2,12 +2,12 @@
 
 A portable specification-to-implementation audit skill adapted from Trail of Bits' `spec-to-code-compliance`. It checks documented requirements, traces enforcement through code, and reports consequential undocumented behavior without rewriting the specification or implementation.
 
-## Install at project scope
+## Install
 
-Run from the target project:
+This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer, or on its own:
 
 ```sh
-npx skills add https://github.com/LiuXilin-Frankie/spec-to-code --skill spec-to-code --agent github-copilot --agent codex --agent claude-code --agent cursor --copy --yes
+npx skills add https://github.com/LiuXilin-Frankie/skills-registry-frankie --skill spec-to-code
 ```
 
 The skill name is `spec-to-code`. Every required prompt, reference, and helper is inside the installed directory. No Trail of Bits plugin, registered checker agent, or external workflow runtime is required. Installing this skill does not install or configure the four agent applications themselves.
