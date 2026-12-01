@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01",
+  "targets": {
+    "claude-code": {
+      "name": "Claude Code (CLI and IDE extensions)",
+      "base": { "env": "CLAUDE_CONFIG_DIR", "default": ".claude" },
+      "skillsDir": "skills",
+      "skillsKeep": ["synced", ".trash"],
+      "instructionsFile": "CLAUDE.md",
+      "rules": { "mode": "native", "format": "claude", "dir": "rules", "fileSuffix": ".md", "tested": true },
+      "docs": ["https://code.claude.com/docs/en/skills", "https://code.claude.com/docs/en/memory"]
+    },
+    "codex": {
+      "name": "Codex (CLI and IDE extension)",
+      "base": { "env": "CODEX_HOME", "default": ".codex" },
+      "skillsDir": "~/.agents/skills",
+      "skillsKeep": [],
+      "instructionsFile": "AGENTS.md",
+      "rules": { "mode": "pointer", "dir": "harness-rules", "fileSuffix": ".md", "tested": true },
+      "docs": ["https://learn.chatgpt.com/docs/build-skills", "https://learn.chatgpt.com/docs/agent-configuration/agents-md"]
+    },
+    "copilot": {
+      "name": "GitHub Copilot (VS Code and Copilot CLI)",
+      "base": { "env": "COPILOT_HOME", "default": ".copilot" },
+      "skillsDir": "skills",
+      "skillsKeep": [],
+      "instructionsFile": "copilot-instructions.md",
+      "rules": { "mode": "native", "format": "copilot", "dir": "instructions", "fileSuffix": ".instructions.md", "tested": false },
+      "docs": ["https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference", "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference"]
+    },
+    "antigravity": {
+      "name": "Google Antigravity (App, IDE, and CLI)",
+      "base": { "env": null, "default": ".gemini" },
+      "skillsDir": "config/skills",
+      "skillsKeep": [],
+      "instructionsFile": "GEMINI.md",
+      "rules": { "mode": "native", "format": "antigravity", "dir": "config/rules", "fileSuffix": ".md", "tested": false },
+      "docs": ["https://antigravity.google/docs/skills/", "https://antigravity.google/docs/rules/"]
+    }
+  }
+}

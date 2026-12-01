@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-01",
+  "skills": [
+    {
+      "name": "agents-md",
+      "description": "Create and maintain concise, reference-backed AGENTS.md and CLAUDE.md files.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/getsentry/skills",
+        "path": "skills/agents-md",
+        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
+      },
+      "verifiedAt": "2026-08-03",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/getsentry/skills/blob/main/LICENSE"
+      }
+    },
+    {
+      "name": "writing-for-agents",
+      "description": "Reference for writing predictable agent-facing documents, including skills, AGENTS.md, CLAUDE.md, and linked documentation.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/mattpocock/skills",
+        "path": "skills/productivity/writing-for-agents",
+        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+      },
+      "verifiedAt": "2026-10-19",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
+      }
+    },
+    {
+      "name": "code-review",
+      "description": "Review code changes against repository standards and the originating specification in parallel.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/mattpocock/skills",
+        "path": "skills/engineering/code-review",
+        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+      },
+      "verifiedAt": "2026-08-03",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
+      },
+      "notes": "The pinned commit includes small upstream fixes made after the review date; it matches the version installed on the maintainer's machine on 2026-12-01."
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "description": "Configure a project's issue tracker and domain documentation for Matt Pocock's engineering skills, with triage labels only when triage is installed.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/mattpocock/skills",
+        "path": "skills/engineering/setup-matt-pocock-skills",
+        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+      },
+      "verifiedAt": "2026-10-19",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
+      },
+      "notes": "The pinned commit includes small upstream fixes made after the review date; it matches the version installed on the maintainer's machine on 2026-12-01."
+    },
+    {
+      "name": "code-simplifier",
+      "description": "Simplify recently modified code for clarity, consistency, and maintainability while preserving behavior.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/getsentry/skills",
+        "path": "skills/code-simplifier",
+        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
+      },
+      "verifiedAt": "2026-10-19",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/getsentry/skills/blob/main/LICENSE"
+      }
+    },
+    {
+      "name": "training-curve-plot",
+      "description": "Plot comparable ML training and evaluation curves with highlighted candidates, controls, aligned baselines, and selected checkpoints; export PNG and SVG with Matplotlib.",
+      "source": {
+        "type": "local",
+        "path": "skills/training-curve-plot"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/training-curve-plot/LICENSE"
+      }
+    },
+    {
+      "name": "quant-trading-model-doc",
+      "description": "Write and maintain reproducible options trading model documentation covering data contracts, formulas, calibration, information boundaries, and fallback rules, with document approval before model-affecting changes.",
+      "source": {
+        "type": "local",
+        "path": "skills/quant-trading-model-doc"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/quant-trading-model-doc/LICENSE"
+      }
+    },
+    {
+      "name": "grilling",
+      "description": "Stress-test a plan, decision, or idea through dependency-aware rounds of questions and recommended answers until a shared understanding is confirmed.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/mattpocock/skills",
+        "path": "skills/productivity/grilling",
+        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+      },
+      "verifiedAt": "2026-11-02",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
+      }
+    },
+    {
+      "name": "grill-me",
+      "description": "Explicitly invoke Matt Pocock's plan and design interview by delegating to the required grilling skill.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/mattpocock/skills",
+        "path": "skills/productivity/grill-me",
+        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+      },
+      "verifiedAt": "2026-11-02",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
+      },
+      "requires": [
+        "grilling"
+      ]
+    },
+    {
+      "name": "socratic-tutor",
+      "description": "Teach and assess a topic through diagnostic questions, a skill map with levels 0-5, one-question-at-a-time Socratic practice, spaced review, and a final assessment.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/janestreet/agent_skills",
+        "path": "socratic-tutor",
+        "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51"
+      },
+      "verifiedAt": "2026-11-12",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/janestreet/agent_skills/blob/master/LICENSE.md"
+      }
+    },
+    {
+      "name": "doc-coauthoring",
+      "description": "Co-author and refine documentation, technical specifications, and decision documents through context gathering, iterative structuring, and independent reader testing.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/getsentry/skills",
+        "path": "skills/doc-coauthoring",
+        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
+      },
+      "verifiedAt": "2026-11-12",
+      "license": {
+        "spdx": "Apache-2.0",
+        "url": "https://github.com/getsentry/skills/blob/main/LICENSE",
+        "notes": "Records Sentry's repository-level license declaration. The skill attributes its workflow to Anthropic; verification of Sentry's declaration does not establish the full upstream authorization chain."
+      }
+    },
+    {
+      "name": "spec-to-code",
+      "description": "Audit specifications against implementation with requirement-to-code evidence, undocumented behavior checks, explicit coverage gaps, and independent review when the host supports it.",
+      "source": {
+        "type": "local",
+        "path": "skills/spec-to-code"
+      },
+      "license": {
+        "spdx": "CC-BY-SA-4.0",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/spec-to-code/LICENSE",
+        "notes": "Adapted from Trail of Bits / Omar Inuwa under the same license; upstream revision and modifications are recorded in NOTICE.md."
+      }
+    },
+    {
+      "name": "find-skills",
+      "description": "Discover and install agent skills when the user asks how to do something, looks for a skill, or wants to extend agent capabilities.",
+      "source": {
+        "type": "github",
+        "repository": "https://github.com/vercel-labs/skills",
+        "path": "skills/find-skills",
+        "commit": "264925dcddcbb32e38a1f159556ff50d377d2915"
+      },
+      "verifiedAt": "2026-12-01",
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/vercel-labs/skills/blob/main/LICENSE"
+      }
+    }
+  ]
+}
