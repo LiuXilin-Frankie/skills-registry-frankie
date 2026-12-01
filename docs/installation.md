@@ -57,6 +57,7 @@ For each selected tool, the archive fully owns the skills directory, the instruc
 - When the archive has no always-on instructions or no file-type rules, the corresponding file or rule entries are removed.
 - Never touched: entries whose names start with `.`, Claude Code's reserved `synced` directory, and tools that were not selected in this run. Unselected tools may still hold content from an earlier install; the installer lists them.
 - Outside the scope of the archive: plugins, MCP servers, hooks, permissions, and settings files.
+- Do not install user-level skills with `npx skills add -g`; the next install removes them. On a machine that used it before, delete `~/.agents/.skill-lock.json`, its tracking file, which no supported tool reads.
 
 Backups go to `~/.skills-registry-frankie-backups/<timestamp>/`, mirroring each item's absolute path. To restore an item, copy it back. A removed symbolic link is recorded as the link itself on macOS and Linux, and as a `.symlink.txt` note on Windows.
 
