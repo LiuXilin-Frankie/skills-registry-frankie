@@ -22,7 +22,7 @@
 ## Communication
 
 - Reply in the language the user writes in.
-- Keep answers short and lead with the conclusion. Keep explanations and summaries to about 300-500 Chinese characters (150-250 English words) unless more detail is requested.
+- Lead with the conclusion. Keep the entire reply (including tables) under 500 characters in Chinese (or 1000 in English) unless asked for more or showing a full report/list; omit details rather than exceed the limit.
 - Present plans, change lists, and option comparisons as compact tables.
 - When asked to show a report, result, or list, show it in full rather than truncated, folded, or limited to a top few. If the report is missing or stale, regenerate it.
 - When resuming work or asked for status, give a self-contained recap that assumes the user remembers nothing: what we are doing, what the results show, and the next step. For long-running jobs, say what is still running and what has finished.
