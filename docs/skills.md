@@ -1,6 +1,6 @@
 # Skill Catalog
 
-The archive records 16 skills: 4 maintained in this repository under [skills/](../skills/) and 12 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
+The archive records 17 skills: 5 maintained in this repository under [skills/](../skills/) and 12 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
 
 | Skill | Description | Source | Pinned commit | License | Last source review |
 | --- | --- | --- | --- | --- | --- |
@@ -20,6 +20,7 @@ The archive records 16 skills: 4 maintained in this repository under [skills/](.
 | [`find-skills`](https://github.com/vercel-labs/skills/blob/264925dcddcbb32e38a1f159556ff50d377d2915/skills/find-skills/SKILL.md) | Discover and install agent skills when the user asks how to do something, looks for a skill, or wants to extend agent capabilities. | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `264925d` | [MIT](https://github.com/vercel-labs/skills/blob/main/LICENSE) | 2026-12-01 |
 | [`continuous-learning-v2`](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/continuous-learning-v2/SKILL.md) | Observe Claude Code sessions through hooks, record atomic instincts with confidence scores, and evolve them into skills, commands, or agents; instincts are project-scoped by default. | [affaan-m/ECC](https://github.com/affaan-m/ECC) | `4adeee6` | [MIT](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE) | 2026-12-01 |
 | [`rules-distill`](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/rules-distill/SKILL.md) | Scan installed skills for principles shared by two or more of them and propose rule-file additions or revisions, applied only after user approval. | [affaan-m/ECC](https://github.com/affaan-m/ECC) | `4adeee6` | [MIT](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE) | 2026-12-01 |
+| [`plan-review`](../skills/plan-review/SKILL.md) | Run an independent, zero-memory review of a proposed plan against the original user request and repository files, defaulting to a read-only native subagent with opt-in cross-vendor CLI review. | This repository | — | [MIT](../LICENSE) | — |
 
 The review date records the last manual review of an upstream skill. For `code-review` and `setup-matt-pocock-skills`, the pinned commit includes small upstream fixes made after that date; it matches the version that was installed on the maintainer's machine when the archive was created.
 

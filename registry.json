@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-04",
   "skills": [
     {
       "name": "agents-md",
@@ -236,6 +236,18 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
+      }
+    },
+    {
+      "name": "plan-review",
+      "description": "Run an independent, zero-memory review of a proposed plan against the original user request and repository files, defaulting to a read-only native subagent with opt-in cross-vendor CLI review.",
+      "source": {
+        "type": "local",
+        "path": "skills/plan-review"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
       }
     }
   ]

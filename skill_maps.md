@@ -21,6 +21,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 12. Capture lessons continuously
 13. Distill shared principles from skills into rules
 14. Hand work off to a fresh agent
+15. Independently review a proposed plan
 
 ### 1. Maintain agent instruction files
 
@@ -163,3 +164,12 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Workflow: Fill five slots (role and task, read first, settled decisions, deliverables, working rules), look up factual gaps, ask the user only about decisions, draft, then run a cold-read test with a fresh sub-agent or a self-review.
 - Output: One prompt in a code block, in the language the user will use with the next agent. It is saved to a file only on request.
 - Example prompt: "Use handoff-prompt to write the kickoff prompt for a new session that designs the rolling-training pipeline. Design only; list the open decisions."
+
+### 15. Independently review a proposed plan
+
+- Skill: `plan-review`
+- Source: [skills/plan-review](skills/plan-review/SKILL.md)
+- Use for: Having a zero-memory reviewer audit a proposed plan against the original user request and repository files before approving it. Use `grill-me` instead for interactive questioning with the user, and `code-review` for reviewing code diffs.
+- Requirements: A fresh read-only subagent in the active tool (default). If the host (for example some GitHub Copilot setups) cannot spawn a fresh subagent, the skill stops and tells the user instead of self-reviewing.
+- Cross-vendor review: Disabled by default so repository content is never sent to another vendor automatically. Enable locally via `PLAN_REVIEW_CLI` (for example `claude` or `codex`) or by explicitly naming another CLI in the prompt; requires that CLI to be installed and authenticated.
+- Example prompt: "Use plan-review to independently check this proposed plan against my original request and the repo files before we edit anything."
