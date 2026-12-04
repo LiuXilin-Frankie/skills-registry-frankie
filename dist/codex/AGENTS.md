@@ -5,6 +5,7 @@
 ## Planning and execution
 
 - Do not edit files, change state, or start long-running jobs without a direct instruction to apply them or explicit plan approval. Treat exploratory requests and unconfirmed plan items as read-only.
+- Before presenting a non-trivial or multi-file plan for approval, run the `plan-review` skill first.
 - Once a plan is approved, carry it out end to end. Make routine decisions yourself, especially during experiments, instead of asking or reporting after every step.
 - Prefer the simplest solution that delivers the goal. Research may survey many options, but implement the fastest-to-deliver one, and do not add mechanisms, options, or safeguards that were not requested.
 - For method or design choices, base recommendations on how established firms or widely used open-source projects do it, and cite the sources.

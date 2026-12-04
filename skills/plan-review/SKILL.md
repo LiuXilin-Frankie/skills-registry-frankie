@@ -1,6 +1,6 @@
 ---
 name: plan-review
-description: Run an independent, zero-memory review of a proposed plan against the original user request and repository files. Use when the user asks to review, sanity-check, or get a second opinion on a plan before approving it.
+description: Run an independent, zero-memory review of a proposed plan against the original user request and repository files, via a native read-only subagent or opt-in cross-vendor CLI (such as Claude or Codex). Use before presenting a non-trivial or multi-file plan for user approval, or when the user asks to review, sanity-check, or cross-check a plan.
 ---
 
 # Plan Review
@@ -22,7 +22,7 @@ Exclude chat history, prior rationales not in the plan, and credentials or priva
 ### 2. Choose the reviewer backend
 
 - **Default (safe, same-tool)**: launch a fresh, read-only native subagent with only the cold review packet and workspace path. If the current tool cannot spawn a fresh subagent, stop and tell the user; never present a self-review as a zero-memory review.
-- **Opt-in cross-vendor CLI**: use an external CLI **only** when the user explicitly requests it in the current message OR has set the local environment variable `PLAN_REVIEW_CLI` (for example `claude` or `codex`) to a different vendor than the active tool. Never invoke another vendor's CLI automatically just because it exists on `PATH`.
+- **Opt-in cross-vendor CLI**: use an external CLI **only** when the user explicitly requests it in the current message OR has set the local environment variable `PLAN_REVIEW_CLI` (for example `claude` or `codex`) to a different vendor than the active tool. If `PLAN_REVIEW_CLI` is unset in a non-login or GUI shell, check a login shell once (for example `bash -lc 'printf %s "${PLAN_REVIEW_CLI:-}"'`) before assuming it is unset. Never invoke another vendor's CLI automatically just because it exists on `PATH`.
   - Verify the binary exists (`command -v`) and run it in a read-only, stateless mode (for example `claude -p --no-session-persistence --tools "Read,Grep,Glob" --allowedTools "Read,Grep,Glob"`, or `codex exec --sandbox read-only`). Never enable write approval.
   - On failure (missing CLI, auth error, timeout, or empty output), report the error and fall back to a native fresh subagent unless the user asked exclusively for that CLI.
 
