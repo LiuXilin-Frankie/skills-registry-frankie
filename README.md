@@ -2,10 +2,7 @@
 
 My personal harness archive: one source of truth for user-level skills, global instructions, and file-type rules across Claude Code, Codex, Copilot, and Antigravity.
 
-
-## Why I need this
-+ insipred by anthropic articals [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) and [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
-+ in my mind, `using AI better to increase efficiency much more` and `making AI written code more readable and maintainable` are the same thing.
+in my mind, `using AI better to increase efficiency much more` and `making AI written code more readable and maintainable` are the same thing. This repo is used to do this.
 
 
 ## AI skill map
@@ -32,6 +29,11 @@ skills in this repo can be dive into the following categories:
 - [Installation](docs/installation.md)
 - [Registry maintenance](docs/maintenance.md)
 - [Agent guidelines](AGENTS.md)
+
+## good articles
++ [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) 
++ [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+
 
 ## License
 
