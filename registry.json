@@ -1,22 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "skills": [
-    {
-      "name": "agents-md",
-      "description": "Create and maintain concise, reference-backed AGENTS.md and CLAUDE.md files.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/getsentry/skills",
-        "path": "skills/agents-md",
-        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
-      },
-      "verifiedAt": "2026-08-03",
-      "license": {
-        "spdx": "Apache-2.0",
-        "url": "https://github.com/getsentry/skills/blob/main/LICENSE"
-      }
-    },
     {
       "name": "writing-for-agents",
       "description": "Reference for writing predictable agent-facing documents, including skills, AGENTS.md, CLAUDE.md, and linked documentation.",
@@ -49,34 +34,15 @@
       "notes": "The pinned commit includes small upstream fixes made after the review date; it matches the version installed on the maintainer's machine on 2026-12-01."
     },
     {
-      "name": "setup-matt-pocock-skills",
-      "description": "Configure a project's issue tracker and domain documentation for Matt Pocock's engineering skills, with triage labels only when triage is installed.",
+      "name": "code-simplifier",
+      "description": "Simplify recently changed code for clarity and maintainability without changing its behavior, using the project's own standards and showing that outputs match.",
       "source": {
-        "type": "github",
-        "repository": "https://github.com/mattpocock/skills",
-        "path": "skills/engineering/setup-matt-pocock-skills",
-        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
+        "type": "local",
+        "path": "skills/code-simplifier"
       },
-      "verifiedAt": "2026-10-19",
       "license": {
         "spdx": "MIT",
-        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
-      },
-      "notes": "The pinned commit includes small upstream fixes made after the review date; it matches the version installed on the maintainer's machine on 2026-12-01."
-    },
-    {
-      "name": "code-simplifier",
-      "description": "Simplify recently modified code for clarity, consistency, and maintainability while preserving behavior.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/getsentry/skills",
-        "path": "skills/code-simplifier",
-        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
-      },
-      "verifiedAt": "2026-10-19",
-      "license": {
-        "spdx": "Apache-2.0",
-        "url": "https://github.com/getsentry/skills/blob/main/LICENSE"
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
       }
     },
     {
@@ -119,24 +85,6 @@
       }
     },
     {
-      "name": "grill-me",
-      "description": "Explicitly invoke Matt Pocock's plan and design interview by delegating to the required grilling skill.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/mattpocock/skills",
-        "path": "skills/productivity/grill-me",
-        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
-      },
-      "verifiedAt": "2026-11-02",
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
-      },
-      "requires": [
-        "grilling"
-      ]
-    },
-    {
       "name": "socratic-tutor",
       "description": "Teach and assess a topic through diagnostic questions, a skill map with levels 0-5, one-question-at-a-time Socratic practice, spaced review, and a final assessment.",
       "source": {
@@ -153,18 +101,14 @@
     },
     {
       "name": "doc-coauthoring",
-      "description": "Co-author and refine documentation, technical specifications, and decision documents through context gathering, iterative structuring, and independent reader testing.",
+      "description": "Restructure, consolidate, or draft requirements, design, and decision documents from existing material, with a requirement inventory, a coverage check, and a cold-read test.",
       "source": {
-        "type": "github",
-        "repository": "https://github.com/getsentry/skills",
-        "path": "skills/doc-coauthoring",
-        "commit": "a582c51ee29d0f35e6ac321340796f77d43da733"
+        "type": "local",
+        "path": "skills/doc-coauthoring"
       },
-      "verifiedAt": "2026-11-12",
       "license": {
-        "spdx": "Apache-2.0",
-        "url": "https://github.com/getsentry/skills/blob/main/LICENSE",
-        "notes": "Records Sentry's repository-level license declaration. The skill attributes its workflow to Anthropic; verification of Sentry's declaration does not establish the full upstream authorization chain."
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
       }
     },
     {
@@ -190,52 +134,6 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      }
-    },
-    {
-      "name": "find-skills",
-      "description": "Discover and install agent skills when the user asks how to do something, looks for a skill, or wants to extend agent capabilities.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/vercel-labs/skills",
-        "path": "skills/find-skills",
-        "commit": "264925dcddcbb32e38a1f159556ff50d377d2915"
-      },
-      "verifiedAt": "2026-12-01",
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/vercel-labs/skills/blob/main/LICENSE"
-      }
-    },
-    {
-      "name": "continuous-learning-v2",
-      "description": "Observe Claude Code sessions through hooks, record atomic instincts with confidence scores, and evolve them into skills, commands, or agents; instincts are project-scoped by default.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/affaan-m/ECC",
-        "path": "skills/continuous-learning-v2",
-        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
-      },
-      "verifiedAt": "2026-12-01",
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
-      },
-      "notes": "Automatic observation needs PreToolUse and PostToolUse hooks in Claude Code settings, which the archive does not manage."
-    },
-    {
-      "name": "rules-distill",
-      "description": "Scan installed skills for principles shared by two or more of them and propose rule-file additions or revisions, applied only after user approval.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/affaan-m/ECC",
-        "path": "skills/rules-distill",
-        "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
-      },
-      "verifiedAt": "2026-12-01",
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/LICENSE"
       }
     },
     {
