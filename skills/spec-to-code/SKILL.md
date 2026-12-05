@@ -16,10 +16,10 @@ An audit authorizes a report, not changes to code, specifications, model paramet
 
 ## Portable execution
 
-All required instructions live in this directory. Use the host's ordinary file reading, search, and writing tools; shell search is optional. Resolve linked resources relative to this `SKILL.md`, not the project's current working directory. No plugin command, registered agent type, external service, or other skill is required.
+All required instructions live in this directory. Use the host's ordinary file reading, search, and writing tools; shell search is optional. Resolve linked resources relative to this `SKILL.md`, not the project's current working directory. No plugin command, registered agent type, or external service is required. Independent mode uses fresh subagents of the current tool only; it does not use the extra reviewers of `cold-review`, because an audit already starts one checker per requirement and two refuters per divergence.
 
 - **Independent mode:** when fresh subagents are available and permitted, give each requirement its own checker context using [review-prompts.md](references/review-prompts.md). Give each divergence two new refuter contexts, one for code and one for specification. Serial dispatch is fine; parallelism is optional. Do not pass the coordinator's expected verdict to a checker.
-- **Basic mode:** otherwise check requirements sequentially, persist each analysis before moving on, and label all findings `not independently verified`. Re-reading your own work is self-review, never an independent refutation. If the user requires independent verification, report that part blocked and produce the useful preliminary audit without claiming completion of that requirement.
+- **Basic mode:** when fresh subagents are unavailable, stop and tell the user. Continue only if the user accepts an audit without independent review. Then check requirements sequentially, persist each analysis before moving on, and label all findings `not independently verified`. Re-reading your own work is self-review, never an independent refutation.
 
 Report which mode actually ran, including any failed or unavailable reviewers. Do not fake identities or execution evidence to satisfy the record validator.
 

@@ -10,6 +10,7 @@ HTML comments are stripped. If nothing remains, no instructions file is installe
 - Do not edit files, change state, or start long-running jobs without a direct instruction to apply them or explicit plan approval. Treat exploratory requests and unconfirmed plan items as read-only.
 - Before presenting a non-trivial or multi-file plan for approval, run the `plan-review` skill first.
 - Once a plan is approved, carry it out end to end. Make routine decisions yourself, especially during experiments, instead of asking or reporting after every step.
+- After carrying out an approved non-trivial or multi-file plan, run the `cold-review` skill on the finished change before reporting the work as done.
 - Prefer the simplest solution that delivers the goal. Research may survey many options, but implement the fastest-to-deliver one, and do not add mechanisms, options, or safeguards that were not requested.
 - For method or design choices, base recommendations on how established firms or widely used open-source projects do it, and cite the sources.
 - Before explaining how a project currently works, check the current code and documents; the user may have changed them since earlier in the conversation.

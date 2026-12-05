@@ -114,11 +114,9 @@ Never present a proposed value as a fact. A `PROPOSED` entry without a reason is
 
 Run this check at the size of the change: skip it for a parameter tweak; for a model change, check the affected sections plus sections 6 and 7; for a new model, check the whole document.
 
-Dispatch a fresh subagent to read the document as a quant who has never seen this project, using `references/builder-check-prompt.md`. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
+Follow the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)), with the document as the material and the prompt in `references/builder-check-prompt.md` as the questions, so that each reviewer reads the document as a quant who has never seen this project. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
 
-Sort what it returns into three piles: already answered by the document or the project, put the answer in; minor enough that any competent reader would settle it the same way, settle it and mark it `PROPOSED`; and only the user can answer, bring those in one message. That is the only round of questions the check produces.
-
-Without a subagent tool, read the document as that builder directly, and say in step 5 that the check was a self-review.
+Sort what the reviewers return into three piles: already answered by the document or the project, put the answer in; minor enough that any competent reader would settle it the same way, settle it and mark it `PROPOSED`; and only the user can answer, bring those in one message. That is the only round of questions the check produces.
 
 ### 4. Validate
 
@@ -130,7 +128,7 @@ Then apply the Quality Gate below, which covers what no script can decide.
 
 ### 5. Request approval
 
-Hand the document to the user and ask them to approve it. State what changed, list every `PROPOSED` value awaiting confirmation and every remaining `TBD`, and name any call made during the builder check.
+Hand the document to the user and ask them to approve it. State what changed, list every `PROPOSED` value awaiting confirmation and every remaining `TBD`, name the reviewers that ran the builder check, and name any call made during it.
 
 Approval is given by the user in this conversation. An approved plan counts only for the parameter tweaks it names. A document that exists, is complete, or passed the builder check is not thereby approved.
 

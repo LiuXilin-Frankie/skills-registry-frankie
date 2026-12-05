@@ -14,7 +14,7 @@ Ask your agent:
 
 > Use spec-to-code to audit src/model against docs/model-spec.md. Check formulas, units, prediction-time information boundaries, fallback paths, and each documented SQL dialect/version guarantee. Produce evidence and an explicit coverage report. Do not modify code or requirements.
 
-The core workflow needs file reading, search, and report output. When fresh subagents are available and permitted, it uses independent checker and refuter contexts. Otherwise it runs in **basic mode**, clearly marking findings as not independently verified.
+The core workflow needs file reading, search, and report output. When fresh subagents are available and permitted, it uses independent checker and refuter contexts. Otherwise it stops and asks; if you accept, it runs in **basic mode**, clearly marking findings as not independently verified.
 
 Python 3 is optional for record validation; the helper uses only the standard library:
 

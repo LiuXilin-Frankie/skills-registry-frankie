@@ -18,6 +18,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 9. Audit specification and code consistency
 10. Hand work off to a fresh agent
 11. Independently review a proposed plan
+12. Run a cold review of a document or finished code
 
 ### 1. Write agent instructions, skills, and agent-facing documents
 
@@ -56,7 +57,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Skill: `quant-trading-model-doc`
 - Source: [skills/quant-trading-model-doc](skills/quant-trading-model-doc/SKILL.md)
 - Use for: Writing new quant trading model documents, filling documentation gaps, and updating specifications before changing formulas, calibration parameters, data windows, filters, or fallback rules.
-- Requirements: Installed by the archive installer; Node.js is not required. The bundled document checker requires Python 3 with no third-party packages. The builder check uses a fresh sub-agent when available, with direct review as the fallback.
+- Requirements: Installed by the archive installer; Node.js is not required. The bundled document checker requires Python 3 with no third-party packages. The builder check runs through `cold-review`.
 - Approval: Obtain approval of the relevant document in the current conversation before model-affecting changes, unless the user explicitly opts out or an already approved plan names the parameter and its value or range. Read-only exploration is allowed; a refactor claimed to preserve model output requires a named input sample and matching outputs as evidence.
 - Validation: Run `python3 <installed-skill-directory>/scripts/check_doc.py <model-document.md>`, resolve blocking findings, and review semantic completeness. The checker validates structure and local links; passing does not establish model correctness.
 - Scope: Model documentation rather than generic software design documents, PRDs, API documentation, or architecture reviews. The skill does not execute trades.
@@ -88,7 +89,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Skill: `doc-coauthoring`
 - Source: [skills/doc-coauthoring](skills/doc-coauthoring/SKILL.md)
 - Use for: Restructuring, consolidating, or drafting requirements, technical specifications, research plans, and decision documents from existing material. Use `writing-for-agents` for agent instructions, `quant-trading-model-doc` for defining or validating model-specific contracts, and `handoff-prompt` for kickoff prompts.
-- Requirements: No dependencies or scripts. The cold-read test uses a fresh sub-agent when available; otherwise the result is labelled a self-review.
+- Requirements: No dependencies or scripts. The cold-read test runs through `cold-review`.
 - Scope: Document organization and reader comprehension do not establish model correctness. Changes to formulas, calibration, filters, or fallback rules belong to the model documentation workflow.
 - Example prompt: "Use doc-coauthoring to restructure this options model specification from its existing content. Preserve every requirement, formula, parameter, unit, boundary condition, exception, rationale, and open question. Report the coverage and run a cold-read test."
 
@@ -98,8 +99,8 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Source: [skills/spec-to-code](skills/spec-to-code/SKILL.md), adapted from Trail of Bits' `spec-to-code-compliance`. [Attribution and changes](skills/spec-to-code/NOTICE.md) record the upstream revision and author, Omar Inuwa.
 - Use for: Auditing authoritative model specifications, design documents, or SQL version contracts against a scoped implementation. Use `code-review` for routine change-based reviews and `doc-coauthoring` for restructuring documents.
 - Requirements: Ordinary file reading, search, and report output. All required prompts, references, and the optional validator are bundled in the skill directory. No external plugin workflow, registered checker agent, or other skill is required. Python 3 is optional for standard-library record validation; manual checking is the documented fallback.
-- Compatibility: Basic mode is the portable baseline; independent mode requires permitted fresh subagents in the active host. Full audits have not been tested end to end in any tool.
-- Independent review: Use a fresh checker per requirement and fresh code/specification refuters for divergences when supported. Otherwise perform sequential basic review and label findings as not independently verified.
+- Compatibility: Independent mode requires permitted fresh subagents in the active host. Without them the skill stops and asks before running basic mode. Full audits have not been tested end to end in any tool.
+- Independent review: Use a fresh checker per requirement and fresh code/specification refuters for divergences when supported. Otherwise, after the user accepts, perform sequential basic review and label findings as not independently verified. The extra reviewers of `cold-review` are not used.
 - Outputs: `REPORT.md`, `records.json`, and per-requirement analyses in a new non-conflicting audit directory. Run `python3 <installed-skill-directory>/scripts/validate_report.py <audit-output>/records.json` when Python is available.
 - Quantitative project guidance: Check approved formulas, units, tolerances, rounding, calibration/prediction boundaries, missing data, thresholds, fallback paths, and each claimed SQL dialect/version. Static review of one engine cannot establish multi-version behavior; report unavailable runtime checks explicitly.
 - Review boundary: Produce findings without changing code or specifications. Preserve desired but unimplemented requirements and surface conflicting documents. Model-affecting repairs follow the project's approval rules and `quant-trading-model-doc` workflow. Agreement between documentation and code does not establish numerical correctness.
@@ -111,6 +112,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Skill: `handoff-prompt`
 - Source: [skills/handoff-prompt](skills/handoff-prompt/SKILL.md)
 - Use for: Continuing work in a new session, another tool, or a different model; writing the kickoff prompt for a design, implementation, or experiment phase.
+- Requirements: The `cold-review` skill for the cold-read test.
 - Output: One prompt in a code block, in the language the user will use with the next agent. It is saved to a file only on request.
 - Example prompt: "Use handoff-prompt to write the kickoff prompt for a new session that designs the rolling-training pipeline. Design only; list the open decisions."
 
@@ -119,6 +121,16 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Skill: `plan-review`
 - Source: [skills/plan-review](skills/plan-review/SKILL.md)
 - Use for: Having a zero-memory reviewer audit a proposed plan against the original user request and repository files before approving it. Use `grilling` instead for interactive questioning with the user, and `code-review` for reviewing code diffs.
-- Requirements: A fresh read-only subagent in the active tool (default). If the host (for example some GitHub Copilot setups) cannot spawn a fresh subagent, the skill stops and tells the user instead of self-reviewing.
-- Cross-vendor review: Disabled by default so repository content is never sent to another vendor automatically. Enable locally via `PLAN_REVIEW_CLI` (for example `claude` or `codex`) or by explicitly naming another CLI in the prompt; requires that CLI to be installed and authenticated.
+- Requirements: The `cold-review` skill, which chooses and runs the reviewers.
 - Example prompt: "Use plan-review to independently check this proposed plan against my original request and the repo files before we edit anything."
+
+### 12. Run a cold review of a document or finished code
+
+- Skill: `cold-review`
+- Source: [skills/cold-review](skills/cold-review/SKILL.md)
+- Use for: Having zero-memory reviewers check a document, a prompt, or the finished code of an approved plan. `plan-review`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` run their reviews through it. Use `code-review` for a review against repository standards and an issue-tracker specification.
+- Requirements: A fresh read-only subagent in the active tool. If the host (for example some GitHub Copilot setups) cannot start one, the skill stops and tells the user instead of self-reviewing.
+- Extra reviewers: Off by default. Set `COLD_REVIEW_CLI` on a machine to a comma-separated list of `<cli>:<model>[:<effort>]` entries, for example `codex:<model>:high,claude:<model>`. Each entry adds one reviewer and needs that CLI installed and authenticated. An entry without a model, or with an effort its CLI cannot set, is skipped and reported.
+- Data scope: Each entry sends the reviewed material and the files its reviewer reads to that CLI's provider. Leave the variable unset on machines whose content must stay with one provider.
+- Output: One report per reviewer, kept separate, with the points of disagreement and every skipped or failed reviewer.
+- Example prompt: "Use cold-review on the finished change against the plan I approved, and show me each reviewer's findings."

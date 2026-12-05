@@ -1,6 +1,6 @@
 # Skill Catalog
 
-The archive records 11 skills: 7 maintained in this repository under [skills/](../skills/) and 4 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
+The archive records 12 skills: 8 maintained in this repository under [skills/](../skills/) and 4 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
 
 | Skill | Description | Source | Pinned commit | License | Last source review |
 | --- | --- | --- | --- | --- | --- |
@@ -14,10 +14,13 @@ The archive records 11 skills: 7 maintained in this repository under [skills/](.
 | [`doc-coauthoring`](../skills/doc-coauthoring/SKILL.md) | Restructure, consolidate, or draft requirements, design, and decision documents from existing material, with a requirement inventory, a coverage check, and a cold-read test. | This repository | — | [MIT](../LICENSE) | — |
 | [`spec-to-code`](../skills/spec-to-code/SKILL.md) | Audit specifications against implementation with requirement-to-code evidence, undocumented behavior checks, explicit coverage gaps, and independent review when the host supports it. | This repository | — | [CC-BY-SA-4.0](../skills/spec-to-code/LICENSE) | — |
 | [`handoff-prompt`](../skills/handoff-prompt/SKILL.md) | Write a self-contained kickoff prompt that hands the current work to a fresh agent with no memory of the conversation, checked with a cold-read test. | This repository | — | [MIT](../LICENSE) | — |
-| [`plan-review`](../skills/plan-review/SKILL.md) | Run an independent, zero-memory review of a proposed plan against the original user request and repository files, defaulting to a read-only native subagent with opt-in cross-vendor CLI review. | This repository | — | [MIT](../LICENSE) | — |
+| [`plan-review`](../skills/plan-review/SKILL.md) | Review a proposed plan against the original user request and repository files with zero-memory reviewers, then revise the plan and report a disposition for each finding. | This repository | — | [MIT](../LICENSE) | — |
+| [`cold-review`](../skills/cold-review/SKILL.md) | Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in `COLD_REVIEW_CLI`, each with an explicit model and effort. | This repository | — | [MIT](../LICENSE) | — |
 
 The review date records the last manual review of an upstream skill. For `code-review`, the pinned commit includes small upstream fixes made after that date; it matches the version that was installed on the maintainer's machine when the archive was created.
 
 `spec-to-code` is a self-contained adaptation of Trail of Bits' `spec-to-code-compliance`. It keeps upstream attribution and CC-BY-SA-4.0; see [NOTICE.md](../skills/spec-to-code/NOTICE.md). The rest of this repository is MIT-licensed.
+
+`plan-review`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` require `cold-review`; all are in the archive, so a full install includes the dependency.
 
 For task selection, dependencies, runtime requirements, and first-use setup, see the [skill map](../skill_maps.md). For installation, follow the [installation workflow](installation.md). Maintain this catalog alongside registry changes, following the [maintenance workflow](maintenance.md#maintenance-workflow). Do not synchronize it into `README.md`.

@@ -39,11 +39,11 @@ Map every inventory item to its new location, or mark it dropped with the reason
 
 ### 6. Cold-read test
 
-When sub-agents are available, give a fresh one only the document. Ask what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Without sub-agents, answer those questions yourself and label the result a self-review. Fix what the test finds. A fix that changes meaning goes back to the user.
+Follow the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)). The material is the document alone. Ask each reviewer what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Fix what the test finds. A fix that changes meaning goes back to the user.
 
 ### 7. Deliver
 
-Report the file path, the coverage result (items mapped, items dropped, conflicts), the open decisions, and whether the test used a sub-agent or a self-review.
+Report the file path, the coverage result (items mapped, items dropped, conflicts), the open decisions, and the reviewers that ran the cold-read test.
 
 ## Boundary
 

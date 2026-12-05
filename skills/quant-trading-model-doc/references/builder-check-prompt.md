@@ -1,8 +1,8 @@
 # Builder Check Prompt
 
-Dispatch a fresh subagent with the prompt below. Supply the document under review
-and read-only access to the project. Do not supply the conversation that produced
-the document — the check is worthless if the reviewer already knows the answers.
+Give each cold reviewer the prompt below, the document under review, and read-only
+access to the project. Do not supply the conversation that produced the document —
+the check is worthless if the reviewer already knows the answers.
 
 ---
 

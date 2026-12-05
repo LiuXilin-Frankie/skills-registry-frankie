@@ -67,7 +67,10 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/quant-trading-model-doc/LICENSE"
-      }
+      },
+      "requires": [
+        "cold-review"
+      ]
     },
     {
       "name": "grilling",
@@ -109,7 +112,10 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      }
+      },
+      "requires": [
+        "cold-review"
+      ]
     },
     {
       "name": "spec-to-code",
@@ -134,14 +140,32 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      }
+      },
+      "requires": [
+        "cold-review"
+      ]
     },
     {
       "name": "plan-review",
-      "description": "Run an independent, zero-memory review of a proposed plan against the original user request and repository files, defaulting to a read-only native subagent with opt-in cross-vendor CLI review.",
+      "description": "Review a proposed plan against the original user request and repository files with zero-memory reviewers, then revise the plan and report a disposition for each finding.",
       "source": {
         "type": "local",
         "path": "skills/plan-review"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
+      },
+      "requires": [
+        "cold-review"
+      ]
+    },
+    {
+      "name": "cold-review",
+      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in COLD_REVIEW_CLI, each with an explicit model and effort.",
+      "source": {
+        "type": "local",
+        "path": "skills/cold-review"
       },
       "license": {
         "spdx": "MIT",
