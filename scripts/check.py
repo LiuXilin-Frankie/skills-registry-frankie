@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build  # noqa: E402
 
 TOP_LEVEL = {
-    ".gitattributes", "AGENTS.md", "LICENSE", "README.md", "dist", "docs", "install",
+    ".gitattributes", ".gitignore", "AGENTS.md", "LICENSE", "README.md", "dist", "docs", "install",
     "instructions", "registry.json", "scripts", "skill_maps.md", "skills", "targets.json",
 }
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
