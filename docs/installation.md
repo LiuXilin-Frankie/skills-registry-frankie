@@ -41,6 +41,7 @@ Both scripts behave the same way:
 3. Print every planned change as `add`, `replace`, or `remove`, with a warning when Codex has an `AGENTS.override.md` that hides `AGENTS.md`.
 4. Ask for confirmation. `--dry-run` (`-DryRun`) stops before this step.
 5. Back up every item that will be replaced or removed, then apply the changes.
+6. Print the current `COLD_REVIEW_CLI` setting, which selects the extra reviewers of the `cold-review` skill, and say how to set, change, or test it. The installer never changes the variable or calls a reviewer; the skill does that with the user's confirmation. This step also runs after a dry run.
 
 Installing is not frequent, so there is no update mode: run the installer again after the archive changes.
 

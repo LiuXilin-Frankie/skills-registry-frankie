@@ -29,6 +29,20 @@ function Fail([string]$Message) {
     exit 1
 }
 
+function Write-ColdReviewNote {
+    # Report the extra reviewers of the cold-review skill; changes nothing.
+    Write-Host ''
+    if ($env:COLD_REVIEW_CLI) {
+        Write-Host "Cold review: COLD_REVIEW_CLI=$($env:COLD_REVIEW_CLI)"
+    } else {
+        Write-Host 'Cold review: COLD_REVIEW_CLI is not set; reviews use the same-tool subagent only.'
+    }
+    if ($env:PLAN_REVIEW_CLI) {
+        Write-Host "Cold review: PLAN_REVIEW_CLI=$($env:PLAN_REVIEW_CLI) is no longer read; it was renamed to COLD_REVIEW_CLI."
+    }
+    Write-Host 'To set, change, or test the reviewers, ask your agent: "Use cold-review to check my reviewer setup."'
+}
+
 function Read-Tsv([string]$Path) {
     $rows = New-Object System.Collections.Generic.List[object]
     foreach ($line in [IO.File]::ReadAllLines($Path)) {
@@ -216,11 +230,13 @@ try {
     if ($plan.Count -eq 0) {
         Write-Host ''
         Write-Host 'Nothing to change.'
+        Write-ColdReviewNote
         exit 0
     }
     if ($DryRun) {
         Write-Host ''
         Write-Host 'Dry run: no changes made.'
+        Write-ColdReviewNote
         exit 0
     }
 
@@ -261,6 +277,7 @@ try {
     Write-Host ''
     Write-Host "Done: $($plan.Count) change(s) applied."
     if ($backedUp) { Write-Host "Backup: $backup" }
+    Write-ColdReviewNote
 } finally {
     if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
 }

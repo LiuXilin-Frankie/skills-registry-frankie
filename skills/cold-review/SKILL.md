@@ -1,6 +1,6 @@
 ---
 name: cold-review
-description: Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus any extra reviewers configured in COLD_REVIEW_CLI, and return every report separately. Use when another skill calls for a cold review, after carrying out an approved non-trivial or multi-file plan, or when the user asks for an independent or cold review.
+description: Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus any extra reviewers configured in COLD_REVIEW_CLI, and return every report separately. Use when another skill calls for a cold review, after carrying out an approved non-trivial or multi-file plan, when the user asks for an independent or cold review, or when the user asks to set up, change, or test the reviewers.
 ---
 
 # Cold Review
@@ -30,7 +30,7 @@ Replace conversation-relative references ("as discussed", "option B") with the c
 
   If the variable is unset in a non-login or GUI shell, check a login shell once (for example `bash -lc 'printf %s "${COLD_REVIEW_CLI:-}"'`) before treating it as unset. An entry may name the current tool's own CLI with a different model.
 
-  Unset or empty means no extra reviewers. Each entry sends the packet, and the files its reviewer reads, to that CLI's provider.
+  Unset or empty means no extra reviewers. Each entry sends the packet, and the files its reviewer reads, to that CLI's provider. To set or test the variable, see [Set up and check the reviewers](#set-up-and-check-the-reviewers).
 
 For each entry:
 
@@ -71,3 +71,28 @@ After carrying out an approved plan that changed files, review the result before
 - **Questions**: Does the code do what the plan says? Is anything in the plan missing or only partly done? Does the change include anything the plan did not ask for? Which defects does the change introduce?
 
 Fix the findings that show the code departs from the plan, and rerun the project's checks. Report the remaining findings to the user with a recommendation, and leave them unchanged until the user decides.
+
+## Set up and check the reviewers
+
+Run this when the user asks to set up, change, or test the reviewers. The archive installer points here after each install.
+
+### 1. Show the current setting
+
+Read `COLD_REVIEW_CLI`, including the login-shell check from step 2 above, and list its entries. Find where the value is set: the shell startup files (for example `~/.bashrc`, `~/.profile`, `~/.zshrc`), or the user environment variables on Windows. Report every place, because the same variable is often set in more than one file. If `PLAN_REVIEW_CLI` is set, tell the user that it was renamed to `COLD_REVIEW_CLI` and is no longer read.
+
+### 2. Confirm the setting
+
+Ask the user whether to keep the setting or change it. For a change, get the CLI and the model of every entry from the user, and the effort when the user wants one. Never choose a model for the user. Show the exact line and each file it goes into, and write only after the user confirms. Update every place found in step 1, and remove a leftover `PLAN_REVIEW_CLI` line when the user agrees.
+
+### 3. Test every reviewer
+
+Each test sends one fixed sentence, `Reply with the single word OK.`, and no repository content. It calls the model once, so it has a small cost.
+
+- **Same-tool reviewer**: start one fresh subagent with that sentence.
+- **Each entry**: run the CLI with the same flags a review would use, and that sentence on standard input. Pass the model and effort from the setting being tested, because a newly written value reaches the environment only in a new shell.
+
+A reviewer passes when it returns a reply. Record the error text of a reviewer that fails.
+
+### 4. Report the setup
+
+Give the user one line per reviewer: its label, passed or failed, and the reason for a failure. Say which entries a review would skip, and why. Remind the user that a changed value takes effect in new shells and new agent sessions.
