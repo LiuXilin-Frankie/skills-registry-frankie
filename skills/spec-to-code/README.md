@@ -26,7 +26,7 @@ The validator catches missing requirement results, unsupported verdicts, absent 
 
 ## Compatibility
 
-The skill uses only ordinary agent tools. The archive installs it for Claude Code, Codex, GitHub Copilot, and Antigravity. Basic mode is the portable baseline; independent mode depends on the host's actual subagent capability and session permissions. Full audits have not been tested end to end in any of them.
+The skill uses only ordinary agent tools. The archive installs it for Claude Code, Codex, GitHub Copilot, and Antigravity. Independent mode depends on the host's actual subagent capability and session permissions; basic mode runs only after you accept it. Full audits have not been tested end to end in any of them.
 
 To run the validator's unit tests, run this from the skill directory:
 

@@ -9,9 +9,9 @@ Have cold reviewers, agents with repository read access and no memory of this co
 
 ## Steps
 
-### 1. Build the packet
+### 1. Build the plan review packet
 
-Assemble the material for the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)) in three clearly separated sections:
+Assemble the material and context for the [`cold-review` skill](../cold-review/SKILL.md) in three clearly separated sections:
 
 - **Original user request**: quote the user's actual request verbatim (or faithfully with all constraints), never only the author's summary.
 - **Proposed plan**: the full plan to be reviewed.
@@ -25,7 +25,7 @@ Follow the `cold-review` skill with that packet. Ask each reviewer for a complet
 2. **How it solves it**: summarize the proposed mechanism and verify that referenced files, symbols, and behaviors actually exist.
 3. **Other issues**: report concrete defects with `file:line` citations, grouped into **Factual mismatches**, **Gaps / risks**, and **Simpler alternatives / suggestions**.
 
-### 3. Report
+### 3. Revise the plan and report
 
 Decide on each finding, then revise the plan for the findings you accept. Present:
 

@@ -162,7 +162,7 @@
     },
     {
       "name": "cold-review",
-      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in COLD_REVIEW_CLI, each with an explicit model and effort.",
+      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in COLD_REVIEW_CLI, each with an explicit model.",
       "source": {
         "type": "local",
         "path": "skills/cold-review"

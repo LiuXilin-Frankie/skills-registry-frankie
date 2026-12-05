@@ -114,7 +114,7 @@ Never present a proposed value as a fact. A `PROPOSED` entry without a reason is
 
 Run this check at the size of the change: skip it for a parameter tweak; for a model change, check the affected sections plus sections 6 and 7; for a new model, check the whole document.
 
-Follow the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)), with the document as the material and the prompt in `references/builder-check-prompt.md` as the questions, so that each reviewer reads the document as a quant who has never seen this project. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
+Follow the [`cold-review` skill](../cold-review/SKILL.md), with the document as the material and the prompt in `references/builder-check-prompt.md` as the questions, so that each reviewer reads the document as a quant who has never seen this project. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
 
 Sort what the reviewers return into three piles: already answered by the document or the project, put the answer in; minor enough that any competent reader would settle it the same way, settle it and mark it `PROPOSED`; and only the user can answer, bring those in one message. That is the only round of questions the check produces.
 

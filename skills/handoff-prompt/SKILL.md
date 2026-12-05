@@ -31,7 +31,7 @@ Every sentence must make sense to the cold reader. Replace conversation-relative
 
 ### 4. Cold-read test
 
-Follow the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)). The material is the draft; the context is the repository path. Ask each reviewer to list its first three actions and every question it would need answered before starting.
+Follow the [`cold-review` skill](../cold-review/SKILL.md). The material is the draft; the context is the repository path. Ask each reviewer to list its first three actions and every question it would need answered before starting.
 
 Fix the draft until the lists contain no question except the open decisions, and the first actions match what you intended.
 

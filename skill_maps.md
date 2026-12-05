@@ -89,7 +89,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Skill: `doc-coauthoring`
 - Source: [skills/doc-coauthoring](skills/doc-coauthoring/SKILL.md)
 - Use for: Restructuring, consolidating, or drafting requirements, technical specifications, research plans, and decision documents from existing material. Use `writing-for-agents` for agent instructions, `quant-trading-model-doc` for defining or validating model-specific contracts, and `handoff-prompt` for kickoff prompts.
-- Requirements: No dependencies or scripts. The cold-read test runs through `cold-review`.
+- Requirements: The `cold-review` skill for the cold-read test. No scripts.
 - Scope: Document organization and reader comprehension do not establish model correctness. Changes to formulas, calibration, filters, or fallback rules belong to the model documentation workflow.
 - Example prompt: "Use doc-coauthoring to restructure this options model specification from its existing content. Preserve every requirement, formula, parameter, unit, boundary condition, exception, rationale, and open question. Report the coverage and run a cold-read test."
 
@@ -105,7 +105,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Quantitative project guidance: Check approved formulas, units, tolerances, rounding, calibration/prediction boundaries, missing data, thresholds, fallback paths, and each claimed SQL dialect/version. Static review of one engine cannot establish multi-version behavior; report unavailable runtime checks explicitly.
 - Review boundary: Produce findings without changing code or specifications. Preserve desired but unimplemented requirements and surface conflicting documents. Model-affecting repairs follow the project's approval rules and `quant-trading-model-doc` workflow. Agreement between documentation and code does not establish numerical correctness.
 - License: CC-BY-SA-4.0 for the adaptation, with upstream attribution retained. The metadata-only registry remains MIT.
-- Example prompt: "Use spec-to-code to audit src/model against docs/model-spec.md. Trace formulas, units, information boundaries, fallbacks, and each stated SQL version contract. Report requirement-to-code evidence, undocumented behavior, contradictions, and unchecked scope. Use independent review when available and disclose any fallback. Do not change code or specifications."
+- Example prompt: "Use spec-to-code to audit src/model against docs/model-spec.md. Trace formulas, units, information boundaries, fallbacks, and each stated SQL version contract. Report requirement-to-code evidence, undocumented behavior, contradictions, and unchecked scope. Use independent review when available and ask before any fallback. Do not change code or specifications."
 
 ### 10. Hand work off to a fresh agent
 
@@ -120,7 +120,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 
 - Skill: `plan-review`
 - Source: [skills/plan-review](skills/plan-review/SKILL.md)
-- Use for: Having a zero-memory reviewer audit a proposed plan against the original user request and repository files before approving it. Use `grilling` instead for interactive questioning with the user, and `code-review` for reviewing code diffs.
+- Use for: Having zero-memory reviewers audit a proposed plan against the original user request and repository files before approving it. Use `grilling` instead for interactive questioning with the user, and `code-review` for reviewing code diffs.
 - Requirements: The `cold-review` skill, which chooses and runs the reviewers.
 - Example prompt: "Use plan-review to independently check this proposed plan against my original request and the repo files before we edit anything."
 

@@ -39,7 +39,7 @@ Map every inventory item to its new location, or mark it dropped with the reason
 
 ### 6. Cold-read test
 
-Follow the `cold-review` skill ([../cold-review/SKILL.md](../cold-review/SKILL.md)). The material is the document alone. Ask each reviewer what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Fix what the test finds. A fix that changes meaning goes back to the user.
+Follow the [`cold-review` skill](../cold-review/SKILL.md). The material is the document alone. Ask each reviewer what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Fix what the test finds. A fix that changes meaning goes back to the user.
 
 ### 7. Deliver
 
