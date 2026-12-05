@@ -1,8 +1,7 @@
 # Document Structure
 
 The required structure for a quant model document. Load this before writing or
-revising any section. Section 6 owns the as-of date, the same-day rule, and the
-lookback window; other sections cite it rather than restating them.
+revising any section.
 
 
 ## 0. Document Topology
@@ -17,7 +16,7 @@ List every direct document relationship:
 - Add reciprocal links: `Upstream` ↔ `Downstream`; `References this document` and `Related` ↔ `Related`. If a related document cannot be edited, record its path and reason as `TBD`.
 - Include direct relationships only.
 - Store a new model document where this project already stores its model documents. When no convention exists, ask before choosing a location.
-- Use GitLab-resolvable relative Markdown links for repository documents. Resolve each target from the directory of the document containing the link, remove its anchor before checking, and confirm the target file exists.
+- Use relative Markdown links for repository documents. Resolve each target from the directory of the document containing the link, remove its anchor before checking, and confirm the target file exists.
 - Derive each reciprocal link independently from its own source document directory; do not infer it by reversing another relative path.
 
 ## 1. Purpose
@@ -35,13 +34,12 @@ For each input, specify:
 
 Always clarify, per field:
 - timezone
-- tenor definition
-- moneyness or strike bucket definition
+- instrument dimensions the model uses (for example tenor, moneyness or strike bucket, contract month, sector)
 - units and scaling
 
-Section 6 owns the as-of date, the same-day rule, and the lookback window. Record each input's own time convention here and cite section 6 for the boundary itself.
+Record each input's own time convention here and cite section 6 for the as-of date, the same-day rule, and the lookback window.
 
-For each finite-domain field, including statuses, categories, enums, flags, option types, tenors, moneyness buckets, instrument categories, model versions, and fallback reasons, declare:
+For each finite-domain field, including statuses, categories, enums, flags, instrument types, tenors, contract months, order types, instrument categories, model versions, and fallback reasons, declare:
 - the complete allowed-value set and meaning of every value
 - handling for null, empty, invalid, unknown, deprecated, and future values
 - whether each exceptional value enters model calculation or triggers fallback
@@ -72,13 +70,13 @@ For every formula:
 - state the estimation target
 - state constraints
 - state objective function if fitting is used
-- state whether the formula is per-date, per-tenor, per-underlying, or cross-sectional
+- state whether the formula is per-date, per-group (for example per tenor or per underlying), or cross-sectional
 
 Use LaTeX-style notation when useful.
 
 #### Naming Contract
 
-Record the user-selected naming convention for each affected namespace. Apply it to new or renamed variables. Preserve existing identifiers when documenting unchanged code, and retain external interface and data-source names verbatim.
+Record the naming convention for each affected namespace: its existing style, or the convention the user chose when none existed. Apply it to new or renamed variables. Preserve existing identifiers when documenting unchanged code, and retain external interface and data-source names verbatim.
 
 - Use one authoritative concept name across formulas, code, configuration, data, artifacts, and display labels. Rendering that name in a namespace's own convention is not an alias.
 - Provide a Name Mapping table for every concept that appears in more than one namespace. Translation must be mechanical: `asOfDate` ↔ `as_of_date` ↔ $t_0$ ↔ "As-of date".
@@ -96,7 +94,7 @@ Specify:
 6. convergence rule
 7. rejected fit handling
 
-If fitting uses a most liquid tenor, explicitly describe how that tenor is selected and how results are extrapolated to other tenors.
+If fitting uses a reference subset (for example the most liquid tenor or contract), explicitly describe how it is selected and how results are extended to the rest.
 
 ## 6. Prediction and Information Boundary
 
@@ -132,7 +130,7 @@ Examples of fallback triggers:
 - failed fit
 - parameter outside bounds
 - stale input data
-- missing tenor
+- missing instrument group (for example a tenor)
 - no previous valid model state
 
 Do not write vague fallback language such as "handle gracefully".

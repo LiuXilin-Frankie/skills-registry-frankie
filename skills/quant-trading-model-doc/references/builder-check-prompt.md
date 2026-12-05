@@ -27,7 +27,8 @@ Work through these, and report only where the answer is no:
 1. **Formulas.** Is every variable defined, every estimation target stated, every
    constraint given? Could you implement each formula without guessing at an
    index, a sign, or a scaling factor? Is it clear whether each formula is
-   per-date, per-tenor, per-underlying, or cross-sectional?
+   per-date, per-group (for example per tenor or per underlying), or
+   cross-sectional?
 
 2. **Inputs.** For every input: do you know its source, granularity, timezone,
    units, and what to do when it is missing? For every finite-domain field: are

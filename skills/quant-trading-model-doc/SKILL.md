@@ -1,11 +1,11 @@
 ---
 name: quant-trading-model-doc
-description: This skill should be used when the user asks to "write a quant model doc", "document this option model", "update the model document", "define the model spec", or before any change to model formulas, calibration parameters, data windows, filters, or fallback rules. Not for generic software engineering design docs, PRDs, API docs, or architecture reviews.
+description: This skill should be used when the user asks to "write a quant model doc", "document this trading/quant model", "update the model document", "define the model spec", or before any change to model formulas, calibration parameters, data windows, filters, or fallback rules. Not for generic software engineering design docs, PRDs, API docs, or architecture reviews.
 ---
 
 # Quant Trading Model Documentation
 
-This skill helps write concise project documentation for option quant trading models.
+This skill helps write concise project documentation for quant trading models.
 
 The goal is not to produce a software engineering design document. The goal is to make the model reproducible, reviewable, and safe to operate.
 
@@ -43,10 +43,15 @@ Refactoring claimed to leave output unchanged requires evidence: state the
 input sample and show the outputs match. An unverified claim is
 model-affecting.
 
-Two exceptions:
+Three exceptions:
 - The user explicitly opts out. The gate closes with the skill for that request.
 - The user approves an exploratory run. It stays labelled throwaway; keeping
-  any part of it is a new request that returns through this gate.
+  any part of it is a new request that returns through this gate, unless the
+  next exception covers it.
+- The user has approved a plan that names a parameter and its value or range.
+  A tweak inside that range needs no second approval. Update the affected
+  document fields before the code, re-check sections 6 and 7, and justify each
+  tuned value in the final report.
 
 After approval, hand back to the normal development workflow.
 </HARD-GATE>
@@ -56,7 +61,7 @@ After approval, hand back to the normal development workflow.
 | Thought | Reality |
 |---|---|
 | "Let me just run it and see" | Exploring is free. Scratch and notebook code is free. The moment production model code changes, the gate applies. |
-| "This change is small" | Size decides how much to write, not whether to pass the gate. All three sizes pass it. |
+| "This change is small" | Size decides how much to write, not whether to pass the gate. Every size passes it; the only shortcuts are the exceptions listed in the gate. |
 | "The backtest Sharpe looks great" | Clean section 6 first. A result obtained with data unavailable at prediction time is not a result. |
 | "This fallback will never fire" | If it cannot fire, delete it. If it can, state the trigger. A rule nobody has seen fire is undocumented, not safe. |
 | "This refactor doesn't change anything" | Then show it: name the input sample and show the outputs match. Accumulation order, index alignment, and interpolation endpoints all move numbers silently. |
@@ -71,11 +76,11 @@ After approval, hand back to the normal development workflow.
 
 After any change, re-check sections 6 and 7. Changed bounds move the rejected-fit trigger; a changed lookback or as-of rule moves the information boundary. Both fail silently.
 
-A change includes its deletions. Removing an input, a tenor, an output, or a fallback trigger removes every row, rule, and mapping entry that described it. The document describes the model as it is now, not everything it has ever been.
+A change includes its deletions. Removing an input, an instrument group, an output, or a fallback trigger removes every row, rule, and mapping entry that described it. The document describes the model as it is now, not everything it has ever been.
 
 If the work grows mid-task, say so and step up a size.
 
-The gate applies at every size.
+The gate applies at every size, subject to its exceptions.
 
 ## Workflow
 
@@ -83,11 +88,11 @@ The gate applies at every size.
 
 Inspect existing code and documentation before drafting. Identify every direct upstream, downstream, referencing, and related document; where this project stores its model documents; the source of truth for each model fact; the naming styles in the affected namespaces, external names the project does not control, and variables to be introduced or renamed; and every finite-domain field.
 
-Before introducing or renaming variables, ask the user which naming convention to use unless they have already specified one. Recommend following the existing style in the relevant part of the repository.
+Name new or renamed variables in the existing style of the affected namespace, and record that style in the Naming Contract. If the namespace has no style or its styles conflict, ask the user which convention to use.
 
 Never speculate about a fact that affects model output, trading interpretation, fallback behavior, or reproducibility. Ask the user instead, and ask before implementing rather than after. For a fact outside that set, supply a default as `PROPOSED` rather than interrupting.
 
-**Complete when:** every model fact is marked as fact, `PROPOSED`, or `TBD`; every output-affecting uncertainty has been asked rather than assumed; every direct document relationship, affected namespace, external name, and finite-domain field has been identified; and the user has specified a naming convention for any variables to be introduced or renamed.
+**Complete when:** every model fact is marked as fact, `PROPOSED`, or `TBD`; every output-affecting uncertainty has been asked rather than assumed; every direct document relationship, affected namespace, external name, and finite-domain field has been identified; and a naming convention is settled for any variables to be introduced or renamed.
 
 ### 2. Document
 
@@ -101,9 +106,9 @@ Mark every fact in one of three states:
 | Proposed | Supplied as a default, not yet confirmed | `PROPOSED — <value>, <reason>` |
 | Unknown | No basis to supply anything | `TBD` |
 
-Never present a proposed value as a fact. A `PROPOSED` entry without a reason is not valid.
+Never present a proposed value as a fact. A `PROPOSED` entry without a reason is not valid. Write `TBD` under the exact field instead of inventing an assumption.
 
-**Complete when:** every applicable section is populated, every finite domain has a complete contract, every new or renamed project-controlled variable follows the user-selected convention, and every cross-namespace concept has a Name Mapping entry.
+**Complete when:** every applicable section is populated, every finite domain has a complete contract, every new or renamed project-controlled variable follows the recorded convention, and every cross-namespace concept has a Name Mapping entry.
 
 ### 3. Builder check
 
@@ -127,7 +132,7 @@ Then apply the Quality Gate below, which covers what no script can decide.
 
 Hand the document to the user and ask them to approve it. State what changed, list every `PROPOSED` value awaiting confirmation and every remaining `TBD`, and name any call made during the builder check.
 
-Approval is given by the user in this conversation. A document that exists, is complete, or passed the builder check is not thereby approved.
+Approval is given by the user in this conversation. An approved plan counts only for the parameter tweaks it names. A document that exists, is complete, or passed the builder check is not thereby approved.
 
 **Complete when:** the user has approved the document. Until then the gate holds.
 
@@ -158,7 +163,6 @@ The document has eleven sections. Full field contracts, tables, and templates ar
 - Describe the model in the present tense. Do not record what it used to do, or why it changed; version control holds that.
 - State each fact once, in the section that owns it, and cite that section elsewhere. A value repeated across sections will be updated in one of them and not the others.
 - Do not add defensive engineering sections unless requested.
-- If a detail is unknown, write `TBD` under the exact field instead of inventing assumptions. If a default is supplied, write `PROPOSED — <value>, <reason>`.
 - If the user provides code and existing docs, extract facts from them before writing new content.
 
 ## Quality Gate
@@ -166,7 +170,7 @@ The document has eleven sections. Full field contracts, tables, and templates ar
 `scripts/check_doc.py` has already decided the mechanical items. Verify these by reading:
 
 - Every direct document relationship is in Document Topology, and every editable related document has a reciprocal link.
-- Every model concept has one authoritative name; every new or renamed project-controlled variable follows the user-selected convention; and every cross-namespace concept and every external name appears in the Name Mapping table.
+- Every model concept has one authoritative name; every new or renamed project-controlled variable follows the recorded convention; and every cross-namespace concept and every external name appears in the Name Mapping table.
 - Every finite-domain field declares its complete allowed values and handling for null, empty, invalid, unknown, deprecated, and future values; every open domain has a validation rule.
 - Formulas, time boundaries, calibration rules, and fallback behavior are supported by evidence or marked `TBD`.
 - No unresolved fact is written plainly as a fact, and no proposed value is presented as a settled one.

@@ -12,7 +12,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 3. Review code changes
 4. Simplify code
 5. Plot training and evaluation curves
-6. Document options trading models
+6. Document quant trading models
 7. Stress-test plans and clarify decisions
 8. Learn and assess quantitative concepts
 9. Restructure requirements and design documents
@@ -62,17 +62,17 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Data scope: The bundled helper renders supplied local JSON; it does not fetch tracker records, rank models, or select checkpoints. Convert CSV and tracker exports first, and keep training jobs and monitors untouched.
 - Example prompt: "Use training-curve-plot to compare the runs in metrics.json. Highlight model A and its control, mark the supplied selected checkpoints, compare only baselines with matching evaluation contracts, and export PNG and SVG."
 
-### 6. Document options trading models
+### 6. Document quant trading models
 
 - Skill: `quant-trading-model-doc`
 - Source: [skills/quant-trading-model-doc](skills/quant-trading-model-doc/SKILL.md)
-- Use for: Writing new options trading model documents, filling documentation gaps, and updating specifications before changing formulas, calibration parameters, data windows, filters, or fallback rules.
+- Use for: Writing new quant trading model documents, filling documentation gaps, and updating specifications before changing formulas, calibration parameters, data windows, filters, or fallback rules.
 - Requirements: Installed by the archive installer; Node.js is not required. The bundled document checker requires Python 3 with no third-party packages. The builder check uses a fresh sub-agent when available, with direct review as the fallback.
 - Workflow: Read existing code and authoritative documents, distinguish facts from `PROPOSED` values and `TBD` items, and document data contracts, naming, formulas, calibration, information boundaries, deterministic fallbacks, and validation examples. Scale documentation to the change and re-check information boundaries and fallback rules after each change.
-- Approval: Obtain approval of the relevant document in the current conversation before model-affecting changes, unless the user explicitly opts out. Read-only exploration is allowed; a refactor claimed to preserve model output requires a named input sample and matching outputs as evidence.
+- Approval: Obtain approval of the relevant document in the current conversation before model-affecting changes, unless the user explicitly opts out or an already approved plan names the parameter and its value or range. Read-only exploration is allowed; a refactor claimed to preserve model output requires a named input sample and matching outputs as evidence.
 - Validation: Run `python3 <installed-skill-directory>/scripts/check_doc.py <model-document.md>`, resolve blocking findings, and review semantic completeness. The checker validates structure and local links; passing does not establish model correctness.
 - Scope: Model documentation rather than generic software design documents, PRDs, API documentation, or architecture reviews. The skill does not execute trades.
-- Example prompt: "Use quant-trading-model-doc to document this option model from its code and authoritative contracts. Cover calibration, prediction-time information boundaries, and fallback rules, identify unknowns, and request document approval before changing model behavior."
+- Example prompt: "Use quant-trading-model-doc to document this trading model from its code and authoritative contracts. Cover calibration, prediction-time information boundaries, and fallback rules, identify unknowns, and request document approval before changing model behavior."
 
 ### 7. Stress-test plans and clarify decisions
 

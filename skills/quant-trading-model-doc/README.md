@@ -1,6 +1,6 @@
 # Quant Trading Model Doc
 
-An Agent Skill for writing and maintaining options trading model documentation. It makes model inputs, outputs, formulas, calibration procedures, information boundaries, and fallback rules explicit and reproducible.
+An Agent Skill for writing and maintaining quant trading model documentation. It makes model inputs, outputs, formulas, calibration procedures, information boundaries, and fallback rules explicit and reproducible.
 
 Use it to document a new model, fill gaps in existing documentation, or update documentation when model parameters or logic change.
 
@@ -20,7 +20,7 @@ Add `-g` to install at the user level and use the skill across projects.
 
 After installation, ask your agent to:
 
-- "Document this option pricing model based on the existing code."
+- "Document this pricing model based on the existing code."
 - "I want to change the model's calibration window. Update the affected documentation first."
 - "Check whether another person could reproduce this model from its documentation."
 
@@ -29,7 +29,7 @@ After installation, ask your agent to:
 - Reads existing code and documentation, distinguishing confirmed facts, proposed values, and unknowns.
 - Updates documentation in proportion to the change, with particular attention to information boundaries and fallback rules.
 - Checks documentation completeness and lists items that need confirmation.
-- Requests approval of the relevant documentation before changing code that affects model results. Users can explicitly opt out of this approval step.
+- Requests approval of the relevant documentation before changing code that affects model results. Users can explicitly opt out of this approval step, and parameter tweaks named in an already approved plan need no second approval.
 
 This skill does not execute trades. Documentation completeness does not establish model correctness.
 
@@ -44,7 +44,7 @@ This skill does not execute trades. Documentation completeness does not establis
 From a clone of this repository, run:
 
 ```bash
-python3 scripts/check_doc.py /path/to/model-document.md
+python3 skills/quant-trading-model-doc/scripts/check_doc.py /path/to/model-document.md
 ```
 
 The checker reports missing or empty sections, empty tables, broken local file links, and proposed values without reasons. It also lists unresolved items for review. It does not verify formulas or model correctness.

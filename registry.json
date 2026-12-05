@@ -93,7 +93,7 @@
     },
     {
       "name": "quant-trading-model-doc",
-      "description": "Write and maintain reproducible options trading model documentation covering data contracts, formulas, calibration, information boundaries, and fallback rules, with document approval before model-affecting changes.",
+      "description": "Write and maintain reproducible quant trading model documentation covering data contracts, formulas, calibration, information boundaries, and fallback rules, with document approval before model-affecting changes.",
       "source": {
         "type": "local",
         "path": "skills/quant-trading-model-doc"
