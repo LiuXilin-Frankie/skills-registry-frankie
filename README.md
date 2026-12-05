@@ -29,7 +29,7 @@ The levels differ in when the agent reads them. The more often something loads, 
 
 One short file, always on. It holds my working rules, not project knowledge:
 
-- Planning and execution: no changes without approval. Once a plan is approved, finish it without asking at every step.
+- Planning and execution: no changes without approval. Once a plan is approved, finish it without asking at every step, then have the result reviewed.
 - Coding: state assumptions, write the minimum, keep edits surgical, turn tasks into checkable goals.
 - Communication: conclusion first, short replies, tables for plans and comparisons.
 - Research and experiments: no look-ahead information, justified parameters, experiments on a separate branch.
@@ -50,28 +50,24 @@ A project's own formatter and linter configuration always wins over these files.
 
 ### Skills
 
-Skills are loaded on demand, so there can be many of them. They follow the way I work:
+Skills are loaded on demand, so they cost nothing until a task calls for one. They follow the way I work:
 
 1. Think and plan
-   - `grilling` and `grill-me`: stress-test a plan or idea with hard questions.
-   - `plan-review`: get an independent, zero-memory review of a plan before I approve it.
+   - `grilling`: stress-test a plan or idea with hard questions.
+   - `plan-review`: have zero-memory reviewers check a plan before I approve it.
    - `socratic-tutor`: learn a topic through questions, and get assessed on it.
 2. Write documents
-   - `doc-coauthoring`: co-author specs, proposals, and decision documents.
-   - `quant-trading-model-doc`: document an options trading model before changing it.
+   - `doc-coauthoring`: restructure or draft specs and decision documents without losing content.
+   - `quant-trading-model-doc`: document a quant trading model before changing it.
    - `handoff-prompt`: hand the current work to a fresh agent.
-3. Review code
+   - `writing-for-agents`: write skills, `AGENTS.md`, and other files that agents read.
+3. Review work
+   - `cold-review`: have zero-memory reviewers check a document or finished code. The other skills run their reviews through it.
    - `code-review`: review changes against repo standards and the original spec.
    - `spec-to-code`: audit whether the code does what the spec says.
    - `code-simplifier`: simplify recent changes without changing behavior.
-   - `setup-matt-pocock-skills`: one-time project setup for the Matt Pocock skills.
 4. Plot results
    - `training-curve-plot`: compare training and evaluation curves in one readable figure.
-5. Grow the harness
-   - `agents-md` and `writing-for-agents`: write good agent-facing files.
-   - `find-skills`: discover new skills.
-   - `continuous-learning-v2`: capture lessons from sessions.
-   - `rules-distill`: promote principles shared across skills into rules.
 
 The [task and skill map](skill_maps.md) says which skill to use for which task. The [skill catalog](docs/skills.md) lists sources, pinned commits, and licenses.
 
@@ -93,7 +89,7 @@ powershell -ExecutionPolicy Bypass -File install\install.ps1 -DryRun
 powershell -ExecutionPolicy Bypass -File install\install.ps1
 ```
 
-The installer asks which tools to manage, prints every planned change, and waits for confirmation. It needs no Node.js, Python, or git.
+The installer asks which tools to manage, prints every planned change, and waits for confirmation. It needs no Node.js, Python, or git. At the end it shows which extra reviewers `cold-review` will use.
 
 One warning: the archive fully owns the skills, instructions, and rules of each selected tool. Anything not in the archive is removed, after a backup. Read the [installation guide](docs/installation.md) before the first run.
 
@@ -101,7 +97,7 @@ One warning: the archive fully owns the skills, instructions, and rules of each 
 
 - One source, every tool. Write once, install everywhere.
 - User-level only. The installer never touches a project.
-- Pinned, not copied. Third-party skills stay upstream, reviewed and pinned to a full commit SHA.
+- Pinned, not copied. The few third-party skills stay upstream, reviewed and pinned to a full commit SHA.
 - Few and good. One primary skill per task, and only for tasks I do often.
 - Public and generic. Nothing private, nothing machine-specific.
 
