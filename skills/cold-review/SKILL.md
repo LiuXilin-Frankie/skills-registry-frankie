@@ -78,20 +78,20 @@ Run this when the user asks to set up, change, or test the reviewers. The archiv
 
 ### 1. Show the current setting
 
-Read `COLD_REVIEW_CLI`, including the login-shell check from step 2 above, and list its entries. Find where the value is set: the shell startup files (for example `~/.bashrc`, `~/.profile`, `~/.zshrc`), or the user environment variables on Windows. Report every place, because the same variable is often set in more than one file. If `PLAN_REVIEW_CLI` is set, tell the user that it was renamed to `COLD_REVIEW_CLI` and is no longer read.
+Read `COLD_REVIEW_CLI`, including the login-shell check from step 2 above, and list its entries. Find where the value is set: the shell startup files (for example `~/.bashrc`, `~/.profile`, `~/.zshrc`), or the user environment variables and `$PROFILE` on Windows. Search those files for the two variable names instead of reading them whole, because startup files often hold credentials. Report every place, because the same variable is often set in more than one file. If `PLAN_REVIEW_CLI` is set, tell the user that it was renamed to `COLD_REVIEW_CLI` and is no longer read.
 
 ### 2. Confirm the setting
 
-Ask the user whether to keep the setting or change it. For a change, get the CLI and the model of every entry from the user, and the effort when the user wants one. Never choose a model for the user. Show the exact line and each file it goes into, and write only after the user confirms. Update every place found in step 1, and remove a leftover `PLAN_REVIEW_CLI` line when the user agrees.
+Ask the user whether to keep the setting or change it. For a change, get the CLI and the model of every entry from the user, and the effort when the user wants one. Never choose a model for the user. Show the exact line and each file it goes into, or for a Windows environment variable the exact command and its scope, and write only after the user confirms. Update every place found in step 1, and remove a leftover `PLAN_REVIEW_CLI` line when the user agrees.
 
 ### 3. Test every reviewer
 
 Each test sends one fixed sentence, `Reply with the single word OK.`, and no repository content. It calls the model once, so it has a small cost.
 
-- **Same-tool reviewer**: start one fresh subagent with that sentence.
+- **Same-tool reviewer**: start one fresh subagent with that sentence. If the tool cannot start one, record the reviewer as failed and continue with the entries.
 - **Each entry**: do not test an entry that a review would skip; record why it is skipped. For the others, run the CLI with the same flags a review would use, and that sentence on standard input. Run it from a directory outside any repository, such as the home directory, because a CLI started inside a repository also sends that project's instruction files. Pass the model and effort from the setting being tested, because a newly written value reaches the environment only in a new shell.
 
-A reviewer passes when it returns a reply. Record the error text of a reviewer that fails.
+A same-tool reviewer passes when it replies OK. An entry passes when its CLI exits with status 0 and replies OK. Record the error text of a reviewer that fails.
 
 ### 4. Report the setup
 
