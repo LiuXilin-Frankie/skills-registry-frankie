@@ -74,7 +74,7 @@ Fix the findings that show the code departs from the plan, and rerun the project
 
 ## Set up and check the reviewers
 
-Run this when the user asks to set up, change, or test the reviewers. The archive installer points here after each install.
+Run this when the user asks to set up, change, or test the reviewers. The archive installer points here at the end of each run.
 
 ### 1. Show the current setting
 
@@ -89,7 +89,7 @@ Ask the user whether to keep the setting or change it. For a change, get the CLI
 Each test sends one fixed sentence, `Reply with the single word OK.`, and no repository content. It calls the model once, so it has a small cost.
 
 - **Same-tool reviewer**: start one fresh subagent with that sentence.
-- **Each entry**: run the CLI with the same flags a review would use, and that sentence on standard input. Pass the model and effort from the setting being tested, because a newly written value reaches the environment only in a new shell.
+- **Each entry**: do not test an entry that a review would skip; record why it is skipped. For the others, run the CLI with the same flags a review would use, and that sentence on standard input. Run it from a directory outside any repository, such as the home directory, because a CLI started inside a repository also sends that project's instruction files. Pass the model and effort from the setting being tested, because a newly written value reaches the environment only in a new shell.
 
 A reviewer passes when it returns a reply. Record the error text of a reviewer that fails.
 

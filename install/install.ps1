@@ -35,7 +35,7 @@ function Write-ColdReviewNote {
     if ($env:COLD_REVIEW_CLI) {
         Write-Host "Cold review: COLD_REVIEW_CLI=$($env:COLD_REVIEW_CLI)"
     } else {
-        Write-Host 'Cold review: COLD_REVIEW_CLI is not set; reviews use the same-tool subagent only.'
+        Write-Host 'Cold review: COLD_REVIEW_CLI is not set in this shell.'
     }
     if ($env:PLAN_REVIEW_CLI) {
         Write-Host "Cold review: PLAN_REVIEW_CLI=$($env:PLAN_REVIEW_CLI) is no longer read; it was renamed to COLD_REVIEW_CLI."
@@ -244,6 +244,7 @@ try {
     $confirm = Read-Host 'Apply these changes? Existing items are backed up first. [y/N]'
     if ($confirm -notmatch '^(y|yes)$') {
         Write-Host 'Cancelled: no changes made.'
+        Write-ColdReviewNote
         exit 0
     }
 

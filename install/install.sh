@@ -25,7 +25,7 @@ cold_review_note() { # report the extra reviewers of the cold-review skill; chan
   if [ -n "${COLD_REVIEW_CLI:-}" ]; then
     echo "Cold review: COLD_REVIEW_CLI=$COLD_REVIEW_CLI"
   else
-    echo "Cold review: COLD_REVIEW_CLI is not set; reviews use the same-tool subagent only."
+    echo "Cold review: COLD_REVIEW_CLI is not set in this shell."
   fi
   if [ -n "${PLAN_REVIEW_CLI:-}" ]; then
     echo "Cold review: PLAN_REVIEW_CLI=$PLAN_REVIEW_CLI is no longer read; it was renamed to COLD_REVIEW_CLI."
@@ -214,7 +214,7 @@ fi
 echo
 printf 'Apply these changes? Existing items are backed up first. [y/N] '
 read -r answer || answer=""
-case "$answer" in y|Y|yes|YES) ;; *) echo "Cancelled: no changes made."; exit 0 ;; esac
+case "$answer" in y|Y|yes|YES) ;; *) echo "Cancelled: no changes made."; cold_review_note; exit 0 ;; esac
 
 # --- Apply ----------------------------------------------------------------------
 
