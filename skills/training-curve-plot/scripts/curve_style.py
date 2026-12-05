@@ -18,7 +18,7 @@ def _contract(item, contract):
 
 
 def draw_curves(ax, series, *, highlights, contract, baselines=(), title="",
-                xlabel="Successful exposure per model", ylabel="Metric",
+                xlabel="Exposure per model", ylabel="Metric",
                 x_scale=1.0, background_alpha=0.14):
     """Draw series, explicit highlights, selected points and aligned baselines.
 

@@ -8,13 +8,7 @@ Use it to document a new model, fill gaps in existing documentation, or update d
 
 ## Installation
 
-This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer, or on its own from your project directory:
-
-```bash
-npx skills add LiuXilin-Frankie/skills-registry-frankie --skill quant-trading-model-doc
-```
-
-Add `-g` to install at the user level and use the skill across projects.
+This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer.
 
 ## Usage Examples
 
@@ -35,7 +29,6 @@ This skill does not execute trades. Documentation completeness does not establis
 
 ## Requirements
 
-- **Installation:** Node.js 22.20 or later and npm, which provides `npx`.
 - **Usage:** An AI coding tool that supports Agent Skills.
 - **Document validation:** Python 3, with no third-party Python packages required.
 

@@ -4,13 +4,9 @@ A portable specification-to-implementation audit skill adapted from Trail of Bit
 
 ## Install
 
-This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer, or on its own:
+This skill is part of [skills-registry-frankie](https://github.com/LiuXilin-Frankie/skills-registry-frankie). Install it with that repository's installer.
 
-```sh
-npx skills add https://github.com/LiuXilin-Frankie/skills-registry-frankie --skill spec-to-code
-```
-
-The skill name is `spec-to-code`. Every required prompt, reference, and helper is inside the installed directory. No Trail of Bits plugin, registered checker agent, or external workflow runtime is required. Installing this skill does not install or configure the four agent applications themselves.
+The skill name is `spec-to-code`. Every required prompt, reference, and helper is inside the installed directory. No Trail of Bits plugin, registered checker agent, or external workflow runtime is required.
 
 ## Use
 
@@ -18,7 +14,7 @@ Ask your agent:
 
 > Use spec-to-code to audit src/model against docs/model-spec.md. Check formulas, units, prediction-time information boundaries, fallback paths, and each documented SQL dialect/version guarantee. Produce evidence and an explicit coverage report. Do not modify code or requirements.
 
-The core workflow needs file reading, search, and report output. When fresh subagents are available and permitted, it uses independent checker and refuter contexts. Otherwise it runs in **basic mode**, clearly marking findings as not independently verified. It cannot promise the original plugin's runtime-enforced isolation or structured responses.
+The core workflow needs file reading, search, and report output. When fresh subagents are available and permitted, it uses independent checker and refuter contexts. Otherwise it runs in **basic mode**, clearly marking findings as not independently verified.
 
 Python 3 is optional for record validation; the helper uses only the standard library:
 
@@ -26,15 +22,13 @@ Python 3 is optional for record validation; the helper uses only the standard li
 python3 <installed-skill-directory>/scripts/validate_report.py <audit-output>/records.json
 ```
 
-The validator catches missing requirement results, unsupported verdicts, absent search evidence, and inconsistent declared reviewer identities. It does not prove code correctness, actual test execution, or real reviewer independence. Missing Python does not block the audit; manual record checking is the documented fallback.
+The validator catches missing requirement results, unsupported verdicts, absent search evidence, and inconsistent declared reviewer identities. Missing Python does not block the audit; manual record checking is the documented fallback. [SKILL.md](SKILL.md) states what a passing validation does and does not establish.
 
-## Compatibility and verification
+## Compatibility
 
-The skill targets project-scoped GitHub Copilot, Codex, Claude Code, and Cursor using ordinary agent tools. Basic mode is the portable baseline; independent mode depends on the host's actual subagent capability and session permissions.
+The skill uses only ordinary agent tools. The archive installs it for Claude Code, Codex, GitHub Copilot, and Antigravity. Basic mode is the portable baseline; independent mode depends on the host's actual subagent capability and session permissions. Full audits have not been tested end to end in any of them.
 
-Validation performed for this release is recorded in [VALIDATION.md](VALIDATION.md). File installation and structural checks are distinct from end-to-end behavior in each agent application. Numerical and cross-version SQL claims still require appropriate project tests and environments.
-
-Maintainer checks:
+To run the validator's unit tests, run this from the skill directory:
 
 ```sh
 python3 -m unittest discover -s tests -v

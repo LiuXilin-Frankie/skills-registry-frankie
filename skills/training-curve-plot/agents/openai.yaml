@@ -1,4 +1,0 @@
-interface:
-  display_name: "训练曲线静态图"
-  short_description: "用Matplotlib突出重点模型和对照，弱化背景曲线并保留清晰的比较口径"
-  default_prompt: "使用 $training-curve-plot 绘制这批实验的静态训练曲线，突出候选与控制，加入可比基准并说明选模规则。"

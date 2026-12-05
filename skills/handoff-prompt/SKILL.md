@@ -15,7 +15,7 @@ Fill every slot below from the conversation and the repository. The step is done
 
 - **Role and task**: who the reader is ("a new collaborator on <project> with no prior memory"), the one-sentence task, and the phase (design only, implementation, experiment, review).
 - **Read first**: the files to read, in order, each with the sections that matter and why. Point to the project's `AGENTS.md` instead of restating its rules. Include external sources, such as an upstream repository to borrow from, with their URL and license. Check that every path and section heading exists.
-- **Settled**: decisions already made, each stated as a fact with where it is recorded, or marked "recorded only in this prompt"; experiments already run and their outcome. These are what a cold reader would otherwise reopen.
+- **Settled**: decisions already made, each stated as a fact with where it is recorded, or marked "recorded only in this prompt"; experiments already run and their outcome. These are what a cold reader would otherwise reopen. Add the current state the reader cannot see: the branch the work is on, and any job still running with how to check it.
 - **Deliverables**: what to produce, in what form, whether it goes in the reply or a file (and which file), and where the work stops.
 - **Working rules**: the gate (plan first and wait for approval, or execute); how to handle questions (look up facts in the repository; ask the user only about decisions, each with a recommended answer); environment and test commands; limits on pushing, new files, private data, and areas that must stay untouched, including uncommitted changes in the working tree.
 

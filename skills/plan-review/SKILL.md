@@ -5,7 +5,7 @@ description: Run an independent, zero-memory review of a proposed plan against t
 
 # Plan Review
 
-Have a **cold reviewer**—an agent with repository read access and no memory of this conversation—audit a proposed plan before the user approves it. This skill produces findings only; do not edit files or start implementation.
+Have a **cold reviewer**—an agent with repository read access and no memory of this conversation—audit a proposed plan before the user approves it. This skill produces findings and a revised plan only; do not edit files or start implementation.
 
 ## Steps
 
@@ -36,4 +36,11 @@ Instruct the cold reviewer to read the listed repository files directly, stay st
 
 ### 4. Report
 
-State which reviewer backend ran (for example `native read-only subagent` or `external CLI: claude`). Present the reviewer's findings intact, clearly separated from any brief assessment you add.
+Decide on each finding, then revise the plan for the findings you accept. Present:
+
+- The reviewer backend that ran (for example `native read-only subagent` or `external CLI: claude`).
+- The revised plan.
+- One line per finding with its disposition: accepted, or rejected with the reason.
+- The reviewer's own words for any finding that would block the plan.
+
+Show the full report when the user asks for it.

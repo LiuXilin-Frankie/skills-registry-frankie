@@ -39,7 +39,7 @@ def main():
         draw_curves(ax, data["series"], highlights=data["highlights"],
                     contract=data["contract"], baselines=data.get("baselines", []),
                     title=data.get("title", "Training trajectories"),
-                    xlabel=data.get("xlabel", "Successful exposure per model"),
+                    xlabel=data.get("xlabel", "Exposure per model"),
                     ylabel=data.get("ylabel", "Metric"), x_scale=data.get("x_scale", 1.0))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         if fig is not None:

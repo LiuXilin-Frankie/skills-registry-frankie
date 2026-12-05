@@ -64,10 +64,10 @@ For a fresh installation, prepare Python using [INSTALL.md](INSTALL.md). When ac
 
 For the recurring "multi-model highlights + background + frozen baseline" figure, import `draw_curves` from [scripts/curve_style.py](scripts/curve_style.py). It only draws and validates input. The caller supplies reviewed highlight IDs, selected exposures, the contract and the data. Use plain Matplotlib for unusual figures, following the rules above.
 
-`series` items carry `id`, `x`, `y`, `contract`, and optionally `label`, `color`, `linestyle`, `selected_x`. `None` in `y` marks an explicit gap and draws a line break. `baselines` items carry `label`, `value`, `contract`. A contract holds only the panel's evaluation meaning; keep training Labels out of a shared evaluation contract. The experiment defines the fields.
+`draw_curves` takes the same `series` and `baselines` items as the JSON input, with `None` in `y` for an explicit gap. A contract holds only the panel's evaluation meaning; keep training Labels out of a shared evaluation contract. The experiment defines the fields.
 
 [scripts/plot_example.py](scripts/plot_example.py) renders [examples/demo.json](examples/demo.json), a synthetic dataset, to PNG and SVG:
 
 ```bash
-python scripts/plot_example.py --output demo-output
+python <skill-directory>/scripts/plot_example.py --output demo-output
 ```

@@ -118,7 +118,7 @@ Dispatch a fresh subagent to read the document as a quant who has never seen thi
 
 Sort what it returns into three piles: already answered by the document or the project, put the answer in; minor enough that any competent reader would settle it the same way, settle it and mark it `PROPOSED`; and only the user can answer, bring those in one message. That is the only round of questions the check produces.
 
-Without a subagent tool, read the document as that builder directly.
+Without a subagent tool, read the document as that builder directly, and say in step 5 that the check was a self-review.
 
 ### 4. Validate
 

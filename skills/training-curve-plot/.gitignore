@@ -2,6 +2,3 @@
 __pycache__/
 .venv/
 demo-output.*
-node_modules/
-dist/
-*.tgz

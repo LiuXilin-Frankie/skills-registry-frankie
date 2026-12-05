@@ -43,5 +43,3 @@ A refutation is `{ "lens": "code", "reviewer": "actual-independent-worker-id", "
 `partial`, `contradicted`, `stronger-than-spec`, and `absent` are divergences requiring independent challenge in independent mode. `undecidable` is an unresolved item, not a confirmed divergence. Missing reviewers are allowed in records but reported as unverified. The validator derives these counts rather than trusting a caller-supplied “passed” flag.
 
 Every reverse-sweep finding has a `claim` and a nonempty `evidence` list in the same location/observation format. When a sweep is incomplete, give limitations. Even a complete sweep has only its recorded scope; it is not proof that no undocumented behavior exists elsewhere.
-
-The validator checks structure, required evidence fields, recorded reviewer separation, and coverage accounting. It does not open audited files, verify citations, validate test outcomes, prove requirement extraction exhaustive, or prove context independence. Review those claims against actual execution.
