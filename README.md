@@ -68,6 +68,8 @@ Skills are loaded on demand, so they cost nothing until a task calls for one. Th
    - `code-simplifier`: simplify recent changes without changing behavior.
 4. Plot results
    - `training-curve-plot`: compare training and evaluation curves in one readable figure.
+   - `data-visualization`: pick chart types and build Python plots with Matplotlib, Seaborn, or Plotly.
+   - `lightweight-charts`: build interactive financial market charts with TradingView Lightweight Charts.
 
 The [task and skill map](skill_maps.md) says which skill to use for which task. The [skill catalog](docs/skills.md) lists sources, pinned commits, and licenses.
 

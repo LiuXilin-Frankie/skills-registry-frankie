@@ -1,6 +1,6 @@
 # Skill Catalog
 
-The archive records 12 skills: 8 maintained in this repository under [skills/](../skills/) and 4 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
+The archive records 14 skills: 8 maintained in this repository under [skills/](../skills/) and 6 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
 
 | Skill | Description | Source | Pinned commit | License | Last source review |
 | --- | --- | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ The archive records 12 skills: 8 maintained in this repository under [skills/](.
 | [`handoff-prompt`](../skills/handoff-prompt/SKILL.md) | Write a self-contained kickoff prompt that hands the current work to a fresh agent with no memory of the conversation, checked with a cold-read test. | This repository | — | [MIT](../LICENSE) | — |
 | [`plan-review`](../skills/plan-review/SKILL.md) | Review a proposed plan against the original user request and repository files with zero-memory reviewers, then revise the plan and report a disposition for each finding. | This repository | — | [MIT](../LICENSE) | — |
 | [`cold-review`](../skills/cold-review/SKILL.md) | Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in `COLD_REVIEW_CLI`, each with an explicit model. | This repository | — | [MIT](../LICENSE) | — |
+| [`data-visualization`](https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/data/skills/data-visualization/SKILL.md) | Select chart types and build Python visualizations with Matplotlib, Seaborn, and Plotly, including color palettes, layout, and accessibility checks. | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | `93a4bd1` | [Apache-2.0](https://github.com/anthropics/knowledge-work-plugins/blob/main/LICENSE) | 2026-12-06 |
+| [`lightweight-charts`](https://github.com/tradingview/lightweight-charts/blob/5d84360515191a2ca12df9f847b386433b2f88c3/.github/skills/lightweight-charts/SKILL.md) | Build interactive HTML5 canvas financial charts with TradingView Lightweight Charts v5, covering candlesticks, time and price scales, panes, markers, whitespace gaps, and streaming updates. | [tradingview/lightweight-charts](https://github.com/tradingview/lightweight-charts) | `5d84360` | [Apache-2.0](https://github.com/tradingview/lightweight-charts/blob/master/LICENSE) | 2026-12-06 |
 
 The review date records the last manual review of an upstream skill. For `code-review`, the pinned commit includes small upstream fixes made after that date; it matches the version that was installed on the maintainer's machine when the archive was created.
 

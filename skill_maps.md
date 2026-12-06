@@ -19,6 +19,8 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 10. Hand work off to a fresh agent
 11. Independently review a proposed plan
 12. Run a cold review of a document or finished code
+13. Create general Python data visualizations
+14. Build interactive financial market charts
 
 ### 1. Write agent instructions, skills, and agent-facing documents
 
@@ -135,3 +137,20 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Data scope: Each entry sends the reviewed material and the files its reviewer reads to that CLI's provider. Leave the variable unset on machines whose content must stay with one provider.
 - Output: One report per reviewer, kept separate, with the points of disagreement and every skipped or failed reviewer.
 - Example prompt: "Use cold-review on the finished change against the plan I approved, and show me each reviewer's findings."
+
+### 13. Create general Python data visualizations
+
+- Skill: `data-visualization`
+- Use for: General exploratory, reporting, and analytical charts in Python (Matplotlib, Seaborn, and Plotly), including chart selection, layout, color palettes, and accessibility checks. Use `training-curve-plot` for ML training and evaluation curve comparisons and `lightweight-charts` for interactive financial market charts.
+- Requirements: Python with Matplotlib, Seaborn, or Plotly installed in the active environment.
+- Tool limits: Upstream frontmatter sets `user-invocable: false`, so in Claude Code it triggers automatically from task matching rather than as a `/data-visualization` slash command.
+- Example prompt: "Use data-visualization to choose the right Python chart for this dataset and plot a clean, publication-ready figure with clear labels and units."
+
+### 14. Build interactive financial market charts
+
+- Skill: `lightweight-charts`
+- Use for: Interactive HTML5 canvas financial charts using TradingView Lightweight Charts v5 (candlesticks, OHLC, line/area series, volume panes, trade markers, synchronized panes, and standalone HTML or React/Vue views).
+- Requirements: Browser for viewing standalone HTML output, or Node.js/web toolchain when embedding in a frontend app.
+- Notes: Collapses non-trading session gaps natively on the time axis and encodes intentional missing intervals with whitespace points (`{ time }` without `value`) instead of `NaN`.
+- Scope: 2D canvas time-series charts only; does not cover Python Matplotlib figures, matrix heatmaps, or 3D volatility surfaces. Paths in the skill's upstream repo lookup table are absent in a standalone install; rely on its bundled v5 recipes.
+- Example prompt: "Use lightweight-charts to generate a standalone HTML candlestick and volume chart for this intraday OHLCV dataset, with trade markers and whitespace points for missing bars."

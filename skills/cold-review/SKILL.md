@@ -49,6 +49,16 @@ For each entry:
 
   For Codex, start from `codex exec --sandbox read-only` and take the model, effort, and standard-input options from its `--help`.
 
+  For Antigravity CLI (`agy`), read the packet from standard input with `--input-format text` (without `-p`, which takes a positional argument) and enforce read-only with `--settings` deny rules (explicit `deny` returns a tool error so the reviewer continues with built-in read/search tools, whereas leaving tools at `Ask` via `--mode plan` or defaults causes headless soft-deny to abort the turn with no output, and `--sandbox` still allows shell writes in the workspace):
+
+  ```bash
+  agy --input-format text --disable-slash-commands \
+    --settings '{"agentMode":"","toolPermission":"request-review","permissions":{"deny":["write_file(*)","command(*)","mcp(*)","read_url(*)","execute_url(*)"]}}' \
+    --model <model> --effort <effort> <<'PACKET'
+  <packet>
+  PACKET
+  ```
+
 ### 3. Run the reviewers
 
 Start every reviewer with the same packet, in parallel where the tool allows it. A reviewer that is skipped, or that fails (missing CLI, authentication error, timeout, empty output), does not stop the others. Done when every reviewer has returned a report or has a recorded reason for not returning one.

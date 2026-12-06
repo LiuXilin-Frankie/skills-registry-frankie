@@ -11,3 +11,5 @@ spec-to-code	local	skills/spec-to-code	-	-
 handoff-prompt	local	skills/handoff-prompt	-	-
 plan-review	local	skills/plan-review	-	-
 cold-review	local	skills/cold-review	-	-
+data-visualization	github	data/skills/data-visualization	anthropics/knowledge-work-plugins	93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6
+lightweight-charts	github	.github/skills/lightweight-charts	tradingview/lightweight-charts	5d84360515191a2ca12df9f847b386433b2f88c3
