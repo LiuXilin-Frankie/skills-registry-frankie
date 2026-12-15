@@ -28,6 +28,7 @@
 - Present plans, change lists, and option comparisons as compact tables.
 - When asked to show a report, result, or list, show it in full rather than truncated, folded, or limited to a top few. If the report is missing or stale, regenerate it.
 - When resuming work or asked for status, give a self-contained recap that assumes the user remembers nothing: what we are doing, what the results show, and the next step. For long-running jobs, say what is still running and what has finished.
+- Never use interactive question tools or pop-up cards (e.g., `AskUserQuestion`, `ask_question`, `request_user_input`). Ask all current questions together as a numbered plain-text list in chat, include a recommended answer where helpful, then stop and wait for the user's reply before continuing (unless an active skill requires one-at-a-time questions).
 
 ## Research and experiments
 
