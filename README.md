@@ -4,6 +4,55 @@ My personal harness archive: one source of truth for user-level skills, global i
 
 In my mind, using AI better to work more efficiently and making AI-written code more readable and maintainable are the same thing. This repo exists to do both.
 
+## How the workflow runs
+
+Non-trivial work follows four stages. Global instructions enforce the gates; skills plug into each stage on demand.
+
+```mermaid
+flowchart TD
+    U1(["User: state goal or request"]) --> M1["Agent: inspect repo & data (read-only)"]
+
+    subgraph S1["Stage 1: Clarify & Specify"]
+        M1 --> D1{"Requirements & assumptions clear?"}
+        D1 -- "No / open decisions" --> GR["grilling: stress-test assumptions with User"]
+        D1 -- "Yes" --> D2{"Model change or major spec?"}
+        GR --> D2
+        D2 -- "Yes" --> DOC["quant-trading-model-doc / doc-coauthoring: write or update doc"]
+        DOC --> CR_DOC["cold-review: zero-memory cold-read test"]
+        CR_DOC --> U_DOC{"User approves doc?"}
+        U_DOC -- "Revise" --> DOC
+    end
+
+    D2 -- "No" --> PL
+    U_DOC -- "Approved" --> PL
+
+    subgraph S2["Stage 2: Plan & Gate"]
+        PL["Agent: draft implementation plan"] --> PR["plan-review (global.md gate)"]
+        PR --> CR1["cold-review: fresh subagent + optional COLD_REVIEW_CLI (read-only)"]
+        CR1 --> U2{"User approves plan?"}
+        U2 -- "Revise" --> PL
+    end
+
+    U2 -- "Approved" --> CODE
+
+    subgraph S3["Stage 3: Implement & Refine"]
+        CODE["Agent: execute plan end to end & run checks"] --> SIMP["Optional code-simplifier: simplify diff, prove same outputs"]
+    end
+
+    SIMP --> OPT
+
+    subgraph S4["Stage 4: Audit & Deliver"]
+        OPT["Optional audit: code-review (standards/spec) or spec-to-code (contract compliance)"] --> CR2["cold-review (global.md gate): check final diff vs approved plan"]
+        CR2 --> FIX{"Defects or drift from plan?"}
+        FIX -- "Yes: fix & rerun checks" --> CODE
+        FIX -- "No" --> U3(["User: receive report & remaining recommendations"])
+    end
+
+    HO["Side path - handoff-prompt: self-contained kickoff for a fresh session (checked via cold-review)"] -.-> U3
+```
+
+See [skill_maps.md](skill_maps.md) for details on each skill, including standalone learning (`socratic-tutor`) and plotting skills.
+
 ## Repo structure
 
 The repo has three parts:
