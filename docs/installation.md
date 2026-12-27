@@ -31,8 +31,10 @@ bash install/install.sh                 # macOS and Linux
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File install\install.ps1   # Windows
+.\install\install.ps1                   # Windows PowerShell
 ```
+
+On Windows, if PowerShell's default `Restricted` policy blocks local scripts, allow signed/local scripts once for your user (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`). If you downloaded a ZIP archive instead of using `git clone`, unblock the script first with `Unblock-File .\install\install.ps1`.
 
 Both scripts behave the same way:
 
@@ -41,7 +43,7 @@ Both scripts behave the same way:
 3. Print every planned change as `add`, `replace`, or `remove`, with a warning when Codex has an `AGENTS.override.md` that hides `AGENTS.md`.
 4. Ask for confirmation. `--dry-run` (`-DryRun`) stops before this step.
 5. Back up every item that will be replaced or removed, then apply the changes.
-6. Print the current `COLD_REVIEW_CLI` setting (`auto` to enable installed external CLIs, or unset to disable them), and say how to set, change, or test it. The installer never changes the variable or calls a reviewer. The skill changes the variable only after the user confirms, and tests the reviewers when the user asks. This step also runs after a dry run, a cancelled run, and a run with nothing to change.
+6. Report whether `~/.cold-review-auto` exists (enabling external CLIs in `cold-review` and `dual-plan`) or is absent (disabling external CLIs), and point to `skills/cold-review/references/setup.md`. The installer never creates or removes that file and never calls a reviewer. This step also runs after a dry run, a cancelled run, and a run with nothing to change.
 
 Installing is not frequent, so there is no update mode: run the installer again after the archive changes.
 
@@ -64,23 +66,24 @@ Backups go to `~/.skills-registry-frankie-backups/<timestamp>/`, mirroring each 
 
 ## Shared directories
 
-Copilot CLI reads `~/.agents/skills` (the Codex skills directory) in addition to `~/.copilot/skills`. When both Codex and Copilot are selected, Copilot CLI may see each skill twice; see [pending verification](#pending-verification).
+Copilot (VS Code and Copilot CLI) can scan `~/.agents/skills` and `~/.claude/skills` in addition to `~/.copilot/skills`. When multiple tools are selected on the same machine, Copilot may list a skill more than once; see [pending verification](#pending-verification).
 
 ## Pending verification
 
-Tested on 2026-12-01:
+Tested:
 
-- `install.sh` on macOS, against a scratch home directory and on the maintainer's machine for Claude Code and Codex.
-- `install.ps1` with PowerShell 7 on macOS against a scratch home directory; its results matched `install.sh` exactly.
+- 2026-12-01: `install.sh` on macOS, against a scratch home directory and on the maintainer's machine for Claude Code and Codex.
+- 2026-12-01: `install.ps1` with PowerShell 7 on macOS against a scratch home directory; its results matched `install.sh` exactly.
+- 2026-12-27: Google Antigravity live runtime on macOS confirmed loading of `~/.gemini/GEMINI.md`, `~/.gemini/config/skills/`, and `disable-model-invocation: true` exclusion.
 
 Not yet tested:
 
 1. `install.ps1` on Windows with Windows PowerShell 5.1.
 2. `install.sh` on Linux.
-3. Whether Copilot applies `~/.copilot/instructions/*.instructions.md` with `applyTo` at user level, in VS Code and in Copilot CLI.
-4. Whether Antigravity applies `~/.gemini/config/rules/*.md` with `trigger: glob` at user level.
-5. Whether Copilot CLI shows duplicate skills when both `~/.copilot/skills` and `~/.agents/skills` contain them.
-6. Skills loading in Copilot and Antigravity.
+3. Whether VS Code Copilot reads `~/.copilot/copilot-instructions.md` at user level, and whether it applies `~/.copilot/instructions/*.instructions.md` with `applyTo` in VS Code and in Copilot CLI.
+4. Whether Antigravity injects `~/.gemini/config/rules/*.md` (`trigger: glob`) at edit time at user level.
+5. Whether Copilot shows duplicate skills when `~/.copilot/skills`, `~/.agents/skills`, and `~/.claude/skills` all contain them.
+6. Skills loading in GitHub Copilot.
 
 For items 3 and 4, add a rule with a distinctive instruction (for example, "End every reply about Python files with the word PYRULE"), install, and ask the tool to edit a Python file in any project. If a tool ignores its rule file, set its `rules.mode` to `pointer` in [targets.json](../targets.json), as Codex uses, and rebuild. Record the outcome here and in `targets.json` (`rules.tested`).
 

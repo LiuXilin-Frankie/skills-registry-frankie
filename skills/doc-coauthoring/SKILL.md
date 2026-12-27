@@ -39,11 +39,11 @@ Map every inventory item to its new location, or mark it dropped with the reason
 
 ### 6. Cold-read test
 
-Follow the [`cold-review` skill](../cold-review/SKILL.md). The material is the document alone. Ask each reviewer what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Fix what the test finds. A fix that changes meaning goes back to the user.
+Give only the finished document and the repository path to one fresh, read-only same-tool subagent. Ask it what it would do with the document, what is ambiguous, what knowledge the document assumes, and where it contradicts itself. Fix what the test finds in one pass; any fix that changes meaning goes back to the user. If the host cannot start a fresh subagent, write `Not cold-read: <reason>` in the delivery note and continue.
 
 ### 7. Deliver
 
-Report the file path, the coverage result (items mapped, items dropped, conflicts), the open decisions, and the reviewers that ran the cold-read test.
+Report the file path, the coverage result (items mapped, items dropped, conflicts), the open decisions, and whether the cold-read test ran.
 
 ## Boundary
 

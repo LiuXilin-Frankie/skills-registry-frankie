@@ -6,7 +6,7 @@ stays silent about still needs reading: whether a formula is correct, whether
 a finite domain is complete, whether a stated fact is true.
 
 Usage:
-    python check_doc.py <document.md>
+    python3 check_doc.py <document.md>
 
 Exit codes:
     0  no blocking findings
@@ -31,15 +31,16 @@ SECTIONS = [
     "Prediction and Information Boundary",
     "Fallback Policy",
     "Validation Examples",
-    "Operational Notes",
-    "Non-goals",
 ]
 
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*$")
 TABLE_ROW = re.compile(r"^\s*\|.*\|\s*$")
 TABLE_SEP = re.compile(r"^\s*\|[\s:|-]+\|\s*$")
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-PROPOSED_REASON = re.compile(r"PROPOSED\s*[—–-]\s*[^,\s][^,]*,\s*\S+")
+PROPOSED_REASON = re.compile(
+    r"PROPOSED\s*[—–-]\s*(?!\(\s*reason\s*:)\S.*?\(\s*reason\s*:\s*[^\s)][^)]*\)",
+    re.IGNORECASE,
+)
 
 
 def in_code_fence(lines: List[str]) -> List[bool]:
@@ -90,7 +91,7 @@ def empty_sections(lines: List[str], skip: List[bool]) -> List[Tuple[int, str]]:
 
 
 def empty_tables(lines: List[str], skip: List[bool]) -> List[Tuple[int, str]]:
-    """A contract table carrying a header and separator but no data rows."""
+    """Find contract tables carrying a header and separator but no data rows."""
     findings, i = [], 0
     while i < len(lines):
         if skip[i] or not TABLE_ROW.match(lines[i]):

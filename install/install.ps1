@@ -12,8 +12,8 @@ If this script fails, do not finish the installation by hand. Fix the script and
 run it again.
 
 .EXAMPLE
-powershell -ExecutionPolicy Bypass -File install\install.ps1
-powershell -ExecutionPolicy Bypass -File install\install.ps1 -Tools claude-code,codex -DryRun
+.\install\install.ps1
+.\install\install.ps1 -Tools claude-code,codex -DryRun
 #>
 [CmdletBinding()]
 param(
@@ -30,17 +30,16 @@ function Fail([string]$Message) {
 }
 
 function Write-ColdReviewNote {
-    # Report the extra reviewers of the cold-review skill; changes nothing.
+    # Report the external-CLI sentinel for cold-review; changes nothing.
     Write-Host ''
-    if ($env:COLD_REVIEW_CLI) {
-        Write-Host "Cold review: COLD_REVIEW_CLI=$($env:COLD_REVIEW_CLI)"
+    $homeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
+    $sentinel = Join-Path $homeDir '.cold-review-auto'
+    if (Test-Path -LiteralPath $sentinel -PathType Leaf) {
+        Write-Host "Cold review: external CLIs enabled ($sentinel exists)."
     } else {
-        Write-Host 'Cold review: COLD_REVIEW_CLI is not set in this shell.'
+        Write-Host "Cold review: external CLIs disabled ($sentinel is absent)."
     }
-    if ($env:PLAN_REVIEW_CLI) {
-        Write-Host "Cold review: PLAN_REVIEW_CLI=$($env:PLAN_REVIEW_CLI) is no longer read; it was renamed to COLD_REVIEW_CLI."
-    }
-    Write-Host 'To set, change, or test the reviewers, ask your agent: "Use cold-review to check my reviewer setup."'
+    Write-Host 'See skills/cold-review/references/setup.md to enable, disable, or smoke-test external CLIs.'
 }
 
 function Read-Tsv([string]$Path) {
@@ -106,7 +105,7 @@ if ($selected.Count -eq 0) { Fail 'no tools selected' }
 
 # --- Stage skills ---------------------------------------------------------------
 
-$work = Join-Path ([IO.Path]::GetTempPath()) ('skills-registry-frankie-' + [guid]::NewGuid().ToString('N'))
+$work = Join-Path ([IO.Path]::GetTempPath()) ('srf-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 $stage = Join-Path $work 'skills'
 New-Item -ItemType Directory -Path $stage, (Join-Path $work 'downloads'), (Join-Path $work 'extract') | Out-Null
 
@@ -122,7 +121,8 @@ try {
         if ($kind -eq 'local') {
             Copy-Item -LiteralPath (Join-Rel $RepoDir $spath) -Destination $dest -Recurse
         } else {
-            $key = ($repo -replace '/', '__') + '-' + $commit
+            $repoPart = $repo.Split('/')[1]
+            $key = $repoPart.Substring(0, [Math]::Min(8, $repoPart.Length)) + '-' + $commit.Substring(0, 8)
             $archive = Join-Path $work "downloads\$key.tar.gz"
             if (-not (Test-Path -LiteralPath $archive)) {
                 $ProgressPreference = 'SilentlyContinue'
@@ -132,7 +132,7 @@ try {
                     Fail "download failed: $repo@$commit ($($_.Exception.Message))"
                 }
             }
-            $top = ($repo.Split('/')[1]) + '-' + $commit
+            $top = $repoPart + '-' + $commit
             $extract = Join-Path $work "extract\$key"
             New-Item -ItemType Directory -Path $extract -Force | Out-Null
             & tar -xzf $archive -C $extract "$top/$spath" 2>$null

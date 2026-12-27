@@ -23,7 +23,7 @@ The helper draws supplied data; it does not fetch tracker records, rank models, 
 Run this from the skill directory, in an environment with `requirements.txt` installed:
 
 ```bash
-python3 -m unittest discover -s tests -p 'test_*.py'
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p 'test_*.py'
 ```
 
 ## License

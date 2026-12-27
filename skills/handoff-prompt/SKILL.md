@@ -31,10 +31,10 @@ Every sentence must make sense to the cold reader. Replace conversation-relative
 
 ### 4. Cold-read test
 
-Follow the [`cold-review` skill](../cold-review/SKILL.md). The material is the draft; the context is the repository path. Ask each reviewer to list its first three actions and every question it would need answered before starting.
+Give only the draft prompt and the repository path to one fresh, read-only same-tool subagent. Ask it to list its first three actions and every question it would need answered before starting.
 
-Fix the draft until the lists contain no question except the open decisions, and the first actions match what you intended.
+Fix the draft once for any unintended questions or mismatched first actions, then deliver. If the host cannot start a fresh subagent, state `Not cold-read: <reason>` and deliver.
 
 ### 5. Deliver
 
-Return the final prompt in one fenced code block, followed by one line on the test result that names the reviewers that ran. Save it to a file only when the user asks.
+Return the final prompt in one fenced code block, followed by one line stating whether the cold-read test ran. Save it to a file only when the user asks.

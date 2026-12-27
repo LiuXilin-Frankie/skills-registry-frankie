@@ -1,2 +1,2 @@
-# Keep shell scripts runnable when the repository is cloned on Windows and used from WSL.
-*.sh text eol=lf
+# Keep text files LF-normalized across macOS, Linux, Windows, and WSL.
+* text=auto eol=lf

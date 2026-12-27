@@ -1,7 +1,6 @@
 # Document Structure
 
-The required structure for a quant model document. Load this before writing or
-revising any section.
+The section structure for a quant model document (sections 0–8 required; sections 9–10 optional). Load this before writing or revising any section.
 
 
 ## 0. Document Topology
@@ -145,9 +144,9 @@ The example should specify:
 - one expected numeric or qualitative result
 - one fallback case if relevant
 
-## 9. Operational Notes
+## 9. Operational Notes (optional)
 
-Only include operational notes that affect model result or user interpretation.
+Include only when operational notes affect model results or user interpretation.
 
 Examples:
 - chart interpretation
@@ -155,8 +154,8 @@ Examples:
 - report display caveats
 - manual override convention
 
-## 10. Non-goals
+## 10. Non-goals (optional)
 
-List what this document intentionally does not cover.
+Include when helpful to record what this document intentionally does not cover.
 
 This prevents the document from expanding into a generic software engineering spec.

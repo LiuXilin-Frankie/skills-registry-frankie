@@ -1,6 +1,6 @@
 ---
 name: quant-trading-model-doc
-description: This skill should be used when the user asks to "write a quant model doc", "document this trading/quant model", "update the model document", "define the model spec", or before any change to model formulas, calibration parameters, data windows, filters, or fallback rules. Not for generic software engineering design docs, PRDs, API docs, or architecture reviews.
+description: Write or update reproducible quant trading model documentation covering data contracts, formulas, calibration, information boundaries, and fallback rules before model-affecting changes.
 ---
 
 # Quant Trading Model Documentation
@@ -48,10 +48,8 @@ Three exceptions:
 - The user approves an exploratory run. It stays labelled throwaway; keeping
   any part of it is a new request that returns through this gate, unless the
   next exception covers it.
-- The user has approved a plan that names a parameter and its value or range.
-  A tweak inside that range needs no second approval. Update the affected
-  document fields before the code, re-check sections 6 and 7, and justify each
-  tuned value in the final report.
+- The user approves a plan that includes the model-document diff; that single approval covers both the plan and the document diff.
+- The user has approved a plan that names a parameter and its value or range; a tweak to that parameter inside that range needs no second approval. Update the affected document fields before the code, re-check sections 6 and 7, and justify each tuned value in the final report.
 
 After approval, hand back to the normal development workflow.
 </HARD-GATE>
@@ -103,7 +101,7 @@ Mark every fact in one of three states:
 | State | Meaning | Form |
 |---|---|---|
 | Fact | Supported by the user, the code, or a source document | Written plainly |
-| Proposed | Supplied as a default, not yet confirmed | `PROPOSED — <value>, <reason>` |
+| Proposed | Supplied as a default, not yet confirmed | `PROPOSED — <value> (reason: <reason>)` |
 | Unknown | No basis to supply anything | `TBD` |
 
 Never present a proposed value as a fact. A `PROPOSED` entry without a reason is not valid. Write `TBD` under the exact field instead of inventing an assumption.
@@ -112,15 +110,15 @@ Never present a proposed value as a fact. A `PROPOSED` entry without a reason is
 
 ### 3. Builder check
 
-Run this check at the size of the change: skip it for a parameter tweak; for a model change, check the affected sections plus sections 6 and 7; for a new model, check the whole document.
+Run this check for a **new model** (skip for parameter tweaks and routine edits to an existing model, which are covered by the risk-based diff review).
 
-Follow the [`cold-review` skill](../cold-review/SKILL.md), with the document as the material and the prompt in `references/builder-check-prompt.md` as the questions, so that each reviewer reads the document as a quant who has never seen this project. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
+Follow the [`cold-review` skill](../cold-review/SKILL.md), with the document as the material and the prompt in [references/builder-check-prompt.md](references/builder-check-prompt.md) as the questions, so that each reviewer reads the document as a quant who has never seen this project. The test is whether the model can be rebuilt from this document and its explicitly referenced authoritative contracts, and the section 8 results reproduced. Follow contract references as needed; facts recovered only from code remain documentation gaps.
 
 Sort what the reviewers return into three piles: already answered by the document or the project, put the answer in; minor enough that any competent reader would settle it the same way, settle it and mark it `PROPOSED`; and only the user can answer, bring those in one message. That is the only round of questions the check produces.
 
 ### 4. Validate
 
-Run `scripts/check_doc.py <document>` first. It decides the mechanical items: missing sections, sections with no body, contract tables with no rows, links that do not resolve, and `PROPOSED` entries carrying no reason. Each proposal is checked within its own table cell or prose line; commas in other cells cannot supply its reason. Non-empty content does not establish semantic completeness. Clear every BLOCKING finding, and carry its OPEN list into step 5.
+Run [scripts/check_doc.py](scripts/check_doc.py) (`python3 <skill-dir>/scripts/check_doc.py <document>`) first. It decides the mechanical items: missing required sections (0–8), required sections with no body, contract tables with no rows, links that do not resolve, and `PROPOSED` entries missing a value or `(reason: ...)`. Each proposal is checked within its own table cell or prose line; text in other cells cannot supply its reason. Non-empty content does not establish semantic completeness. Clear every BLOCKING finding, and carry its OPEN list into step 5.
 
 Then apply the Quality Gate below, which covers what no script can decide.
 
@@ -128,15 +126,15 @@ Then apply the Quality Gate below, which covers what no script can decide.
 
 ### 5. Request approval
 
-Hand the document to the user and ask them to approve it. State what changed, list every `PROPOSED` value awaiting confirmation and every remaining `TBD`, name the reviewers that ran the builder check, and name any call made during it.
+Hand the document to the user and ask them to approve it. State what changed, list every `PROPOSED` value awaiting confirmation and every remaining `TBD`, name the reviewers that ran the builder check (when it ran), and name any call made during it.
 
-Approval is given by the user in this conversation. An approved plan counts only for the parameter tweaks it names. A document that exists, is complete, or passed the builder check is not thereby approved.
+Approval is given by the user in this conversation. A single approval of a plan together with its model-document diff approves that document diff; a plan naming a parameter and its value or range covers only tweaks inside that range. A document that exists, is complete, or passed the builder check is not thereby approved.
 
 **Complete when:** the user has approved the document. Until then the gate holds.
 
 ## Document structure
 
-The document has eleven sections. Full field contracts, tables, and templates are in `references/document-structure.md`. Load it before writing or revising any section.
+The document has nine required sections (0–8) and two optional sections (9–10). Full field contracts, tables, and templates are in [references/document-structure.md](references/document-structure.md). Load it before writing or revising any section.
 
 | # | Section | Covers |
 |---|---|---|
@@ -149,8 +147,8 @@ The document has eleven sections. Full field contracts, tables, and templates ar
 | 6 | Prediction and Information Boundary | Data available at prediction time; owns the as-of date, same-day rule, and lookback window |
 | 7 | Fallback Policy | Ordered deterministic rules, triggers, and user-visible behavior |
 | 8 | Validation Examples | At least one worked example |
-| 9 | Operational Notes | Only notes that change the result or its interpretation |
-| 10 | Non-goals | What the document deliberately does not cover |
+| 9 | Operational Notes *(optional)* | Only notes that change the result or its interpretation |
+| 10 | Non-goals *(optional)* | What the document deliberately does not cover |
 
 ## Style rules
 

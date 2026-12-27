@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the repository: layout, registry, targets, instructions, and dist/ freshness.
+"""Validate the repository: layout, registry, targets, links, instructions, and dist/ freshness.
 
 Usage: python3 scripts/check.py
 """
@@ -18,11 +18,13 @@ import build  # noqa: E402
 
 TOP_LEVEL = {
     ".gitattributes", ".gitignore", "AGENTS.md", "LICENSE", "README.md", "dist", "docs", "install",
-    "instructions", "registry.json", "scripts", "skill_maps.md", "skills", "targets.json",
+    "instructions", "registry.json", "scripts", "skills", "targets.json",
 }
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+GLOBAL_SKILL_REF_RE = re.compile(r"`([a-z0-9-]+)`\s+skill\b")
 
 errors = []
 
@@ -31,18 +33,21 @@ def fail(message):
     errors.append(message)
 
 
-def skill_frontmatter_name(skill_md):
+def skill_frontmatter(skill_md):
     match = re.match(r"---\n(.*?)\n---", skill_md.read_text(encoding="utf-8"), re.DOTALL)
     if not match:
-        return None
+        return {}
+    meta = {}
     for line in match.group(1).splitlines():
-        if line.startswith("name:"):
-            return line.partition(":")[2].strip().strip("\"'")
-    return None
+        if not line.strip() or ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        meta[key.strip()] = value.strip().strip("\"'")
+    return meta
 
 
 def check_layout():
-    actual = {p.name for p in ROOT.iterdir() if p.name != ".git"}
+    actual = {p.name for p in ROOT.iterdir() if p.name not in {".git", ".DS_Store"}}
     if actual != TOP_LEVEL:
         fail(f"top-level entries differ: missing {sorted(TOP_LEVEL - actual)}, unexpected {sorted(actual - TOP_LEVEL)}")
     for name in ("install.sh", "install.ps1"):
@@ -64,8 +69,6 @@ def check_registry():
         if name in names:
             fail(f"{where}: duplicate name")
         names.add(name)
-        if not skill.get("description"):
-            fail(f"{where}: description is required")
         lic = skill.get("license") or {}
         if not lic.get("spdx") or not str(lic.get("url", "")).startswith("https://"):
             fail(f"{where}: license.spdx and license.url are required")
@@ -76,10 +79,16 @@ def check_registry():
             skill_md = ROOT / "skills" / name / "SKILL.md"
             if not skill_md.is_file():
                 fail(f"{where}: {skill_md.relative_to(ROOT)} is missing")
-            elif skill_frontmatter_name(skill_md) != name:
-                fail(f"{where}: SKILL.md frontmatter name does not match")
+            else:
+                meta = skill_frontmatter(skill_md)
+                if meta.get("name") != name:
+                    fail(f"{where}: SKILL.md frontmatter name does not match")
+                if not meta.get("description"):
+                    fail(f"{where}: SKILL.md frontmatter description is required")
             local_paths.add(name)
         elif src.get("type") == "github":
+            if not skill.get("description"):
+                fail(f"{where}: description is required for github skills")
             if not re.match(r"^https://github\.com/[\w.-]+/[\w.-]+$", src.get("repository", "")):
                 fail(f"{where}: repository must be https://github.com/<owner>/<repo>")
             path = src.get("path", "")
@@ -91,10 +100,6 @@ def check_registry():
                 fail(f"{where}: verifiedAt must be a date")
         else:
             fail(f"{where}: source.type must be local or github")
-    for skill in data.get("skills", []):
-        for dep in skill.get("requires", []):
-            if dep not in names:
-                fail(f"registry.json: {skill['name']} requires unknown skill {dep}")
     on_disk = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
     if on_disk != local_paths:
         fail(f"skills/ directories and local registry entries differ: {sorted(on_disk ^ local_paths)}")
@@ -102,17 +107,38 @@ def check_registry():
     for name in names:
         if f"`{name}`" not in catalog:
             fail(f"docs/skills.md does not list `{name}`")
+    return names
 
 
-def check_skill_map():
-    text = (ROOT / "skill_maps.md").read_text(encoding="utf-8")
-    head, sep, body = text.partition("\n### ")
-    listed = re.findall(r"(?m)^(\d+)\. (.+)$", head)
-    sections = re.findall(r"(?m)^### (\d+)\. (.+)$", sep + body)
-    if listed != sections:
-        fail("skill_maps.md: the task list and the section headings differ")
-    if re.search(r"(?m)^\d+\. ", sep + body):
-        fail("skill_maps.md: numbered task-list lines appear below the task list")
+def check_local_skills():
+    skills_root = ROOT / "skills"
+    for cache in sorted(skills_root.rglob("__pycache__")):
+        fail(f"bytecode cache present inside skills/: {cache.relative_to(ROOT)}")
+    for pyc in sorted(skills_root.rglob("*.pyc")):
+        fail(f"compiled bytecode present inside skills/: {pyc.relative_to(ROOT)}")
+    for skill_md in sorted(skills_root.glob("*/SKILL.md")):
+        fenced = False
+        for line_no, line in enumerate(skill_md.read_text(encoding="utf-8").splitlines(), start=1):
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+                continue
+            if fenced:
+                continue
+            for target in MD_LINK_RE.findall(line):
+                target = target.strip()
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                path_part = target.split("#", 1)[0]
+                if path_part and not (skill_md.parent / path_part).resolve().exists():
+                    fail(f"{skill_md.relative_to(ROOT)}:{line_no}: broken relative link {target}")
+
+
+def check_global_skill_refs(names):
+    text = (ROOT / "instructions" / "global.md").read_text(encoding="utf-8")
+    for match in GLOBAL_SKILL_REF_RE.finditer(text):
+        skill_name = match.group(1)
+        if skill_name not in names:
+            fail(f"instructions/global.md references unknown skill `{skill_name}`")
 
 
 def check_targets():
@@ -169,9 +195,10 @@ def check_install_scripts():
 
 def main():
     check_layout()
-    check_registry()
+    names = check_registry()
+    check_local_skills()
+    check_global_skill_refs(names)
     check_targets()
-    check_skill_map()
     check_instructions_and_dist()
     if (ROOT / "install" / "install.sh").is_file():
         check_install_scripts()

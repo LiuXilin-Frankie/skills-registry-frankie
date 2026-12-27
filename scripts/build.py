@@ -24,7 +24,7 @@ class BuildError(Exception):
 
 
 def strip_comments(text):
-    return COMMENT_RE.sub("", text).strip()
+    return re.sub(r"\n{3,}", "\n\n", COMMENT_RE.sub("", text)).strip()
 
 
 def parse_rule(path):

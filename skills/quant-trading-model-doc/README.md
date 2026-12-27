@@ -22,8 +22,8 @@ After installation, ask your agent to:
 
 - Reads existing code and documentation, distinguishing confirmed facts, proposed values, and unknowns.
 - Updates documentation in proportion to the change, with particular attention to information boundaries and fallback rules.
-- Checks documentation completeness, has cold reviewers try to rebuild the model from the document, and lists items that need confirmation.
-- Requests approval of the relevant documentation before changing code that affects model results. Users can explicitly opt out of this approval step, and parameter tweaks named in an already approved plan need no second approval.
+- Checks documentation completeness, runs a cold-reviewer builder check for new models, and lists items that need confirmation.
+- Requests approval of the relevant documentation before changing code that affects model results. A single approval of a plan together with its model-document diff approves the document, and users can explicitly opt out.
 
 This skill does not execute trades. Documentation completeness does not establish model correctness.
 

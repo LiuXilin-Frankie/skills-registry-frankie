@@ -20,17 +20,14 @@ DRY_RUN=0
 
 die() { echo "error: $*" >&2; exit 1; }
 
-cold_review_note() { # report the extra reviewers of the cold-review skill; changes nothing
+cold_review_note() { # report the external-CLI sentinel for cold-review; changes nothing
   echo
-  if [ -n "${COLD_REVIEW_CLI:-}" ]; then
-    echo "Cold review: COLD_REVIEW_CLI=$COLD_REVIEW_CLI"
+  if [ -f "$HOME/.cold-review-auto" ]; then
+    echo "Cold review: external CLIs enabled ($HOME/.cold-review-auto exists)."
   else
-    echo "Cold review: COLD_REVIEW_CLI is not set in this shell."
+    echo "Cold review: external CLIs disabled ($HOME/.cold-review-auto is absent)."
   fi
-  if [ -n "${PLAN_REVIEW_CLI:-}" ]; then
-    echo "Cold review: PLAN_REVIEW_CLI=$PLAN_REVIEW_CLI is no longer read; it was renamed to COLD_REVIEW_CLI."
-  fi
-  echo 'To set, change, or test the reviewers, ask your agent: "Use cold-review to check my reviewer setup."'
+  echo "See skills/cold-review/references/setup.md to enable, disable, or smoke-test external CLIs."
 }
 
 while [ $# -gt 0 ]; do

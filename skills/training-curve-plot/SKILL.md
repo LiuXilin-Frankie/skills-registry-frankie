@@ -1,6 +1,6 @@
 ---
 name: training-curve-plot
-description: Plot static PNG/SVG comparisons of ML training and evaluation curves with Matplotlib, highlighting a few selected candidates and controls, fading the rest into the background, and adding aligned baselines and checkpoint markers. Use when asked to plot, compare, or diagnose training runs, learning curves, monitor-vs-validation metrics, or experiment sweeps. HTML is optional.
+description: Plot static PNG/SVG comparisons of ML training and evaluation curves with Matplotlib, highlighting a few selected candidates and controls, fading the rest into the background, and adding aligned baselines and checkpoint markers. Use when asked to plot, compare, or diagnose training runs, learning curves, monitor-vs-validation metrics, or experiment sweeps.
 ---
 
 # Training curve plots

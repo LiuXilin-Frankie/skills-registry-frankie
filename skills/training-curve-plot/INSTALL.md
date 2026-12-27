@@ -4,15 +4,15 @@ The archive installer copies this skill but does not install its Python dependen
 
 ## Run the example
 
-Python 3.12 is recommended. Run the following from the installed skill directory or the source checkout:
+Python 3.12 is recommended. Create the virtual environment **outside** the installed skill directory (for example under `~/.venvs/training-curve-plot` or inside your project) so reinstalling the archive does not delete it:
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock-py312.txt
-.venv/bin/python scripts/plot_example.py --output demo-output
+python3.12 -m venv ~/.venvs/training-curve-plot
+~/.venvs/training-curve-plot/bin/python -m pip install -r <skill-directory>/requirements-lock-py312.txt
+~/.venvs/training-curve-plot/bin/python <skill-directory>/scripts/plot_example.py --output demo-output
 ```
 
-This writes `demo-output.png` and `demo-output.svg`. On Windows, create the environment with `py -3.12 -m venv .venv` and use `.venv\Scripts\python.exe`. The example data is synthetic.
+This writes `demo-output.png` and `demo-output.svg`. On Windows, create the environment with `py -3.12 -m venv "$env:USERPROFILE\.venvs\training-curve-plot"` and use `Scripts\python.exe`. The example data is synthetic.
 
 For Python 3.13 or newer, use `requirements.txt` instead of the Python 3.12 lock file so that pip can select compatible transitive dependencies. These Python versions require separate verification. If `python3.12` is unavailable, install Python 3.12 or select an available interpreter explicitly.
 

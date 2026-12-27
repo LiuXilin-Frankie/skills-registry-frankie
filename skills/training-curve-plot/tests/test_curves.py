@@ -66,7 +66,7 @@ class CurveTests(unittest.TestCase):
     def test_cli_outputs_and_invalid_input(self):
         with tempfile.TemporaryDirectory() as folder:
             prefix = Path(folder) / "demo"
-            command = [sys.executable, str(ROOT / "scripts/plot_example.py")]
+            command = [sys.executable, "-B", str(ROOT / "scripts/plot_example.py")]
             result = subprocess.run(command + ["--output", str(prefix)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)["series"], 8)

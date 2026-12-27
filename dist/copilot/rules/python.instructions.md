@@ -17,12 +17,13 @@ Follow the surrounding code and the project's formatter and linter configuration
 - No mutable or call-evaluated default arguments; default to `None` and create inside.
 - Use implicit falsiness for sequences (`if seq:`), but test `is None` for None, including defaults (`if x is None: x = []`, not `x = x or []`). Compare known integers explicitly (`i % 10 == 0`), but not `len()` results (`if not users:`). NumPy arrays can raise in a boolean context; use `.size`. Never `== False`.
 - When adding or changing a public function, annotate its signature. Manage files, sockets, and similar resources with `with`.
+- Numerical and time-series code: align indexes explicitly, use as-of joins to prevent look-ahead leakage, keep timezones explicit, handle `NaN` propagation deliberately, and set explicit random seeds for reproducible runs.
 
 ## Style rules
 - Keep functions focused. Consider splitting past about 40 lines only where it clarifies; do not split just to shorten, and do not restructure existing long functions unless the task needs it.
 - In code you write, keep nesting shallow: use early returns, guard clauses, and `continue` instead of nested `if`/`else`; extract a block only when it has a clear name and purpose.
 - Do not write a function whose body only forwards to another call (`return other(...)`) unless it adds logic, validation, a necessary rename, or a stable public interface.
-- Executable modules put logic in `main()` behind `if __name__ == '__main__'`; importing a module must not run work (no calls, I/O, or object construction beyond definitions and constants).
+- Executable modules put logic in `main()` behind `if __name__ == '__main__'`; importing a module must not run I/O or heavy work.
 - Names are descriptive: no abbreviations made by deleting letters and no needless type in the name (`id_to_name_dict`). Single letters only for counters, `e`, `f`, and established mathematical notation (cite the source in a comment). Related classes and functions share a module.
 - Non-test modules start with a docstring describing contents and usage.
 - Docstrings use `"""`: a one-line summary (at most 80 characters, ends with a period), a blank line, then details. Required for public APIs, non-trivial functions, and non-obvious logic. They let a caller use the function without reading its body and describe behavior, not implementation (put that in comments). Use `Args:`, `Returns:` (omit if it returns None), `Raises:` unless the name and signature make a one-line docstring sufficient; do not list exceptions raised for API misuse. Omit docstrings that only restate the name.

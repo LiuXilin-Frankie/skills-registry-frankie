@@ -18,24 +18,7 @@
       }
     },
     {
-      "name": "code-review",
-      "description": "Review code changes against repository standards and the originating specification in parallel.",
-      "source": {
-        "type": "github",
-        "repository": "https://github.com/mattpocock/skills",
-        "path": "skills/engineering/code-review",
-        "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9"
-      },
-      "verifiedAt": "2026-08-03",
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/mattpocock/skills/blob/main/LICENSE"
-      },
-      "notes": "The pinned commit includes small upstream fixes made after the review date; it matches the version installed on the maintainer's machine on 2026-12-01."
-    },
-    {
       "name": "code-simplifier",
-      "description": "Simplify recently changed code for clarity and maintainability without changing its behavior, using the project's own standards and showing that outputs match.",
       "source": {
         "type": "local",
         "path": "skills/code-simplifier"
@@ -47,7 +30,6 @@
     },
     {
       "name": "training-curve-plot",
-      "description": "Plot comparable ML training and evaluation curves with highlighted candidates, controls, aligned baselines, and selected checkpoints; export PNG and SVG with Matplotlib.",
       "source": {
         "type": "local",
         "path": "skills/training-curve-plot"
@@ -59,7 +41,6 @@
     },
     {
       "name": "quant-trading-model-doc",
-      "description": "Write and maintain reproducible quant trading model documentation covering data contracts, formulas, calibration, information boundaries, and fallback rules, with document approval before model-affecting changes.",
       "source": {
         "type": "local",
         "path": "skills/quant-trading-model-doc"
@@ -67,10 +48,7 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/quant-trading-model-doc/LICENSE"
-      },
-      "requires": [
-        "cold-review"
-      ]
+      }
     },
     {
       "name": "grilling",
@@ -104,7 +82,6 @@
     },
     {
       "name": "doc-coauthoring",
-      "description": "Restructure, consolidate, or draft requirements, design, and decision documents from existing material, with a requirement inventory, a coverage check, and a cold-read test.",
       "source": {
         "type": "local",
         "path": "skills/doc-coauthoring"
@@ -112,27 +89,10 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      },
-      "requires": [
-        "cold-review"
-      ]
-    },
-    {
-      "name": "spec-to-code",
-      "description": "Audit specifications against implementation with requirement-to-code evidence, undocumented behavior checks, explicit coverage gaps, and independent review when the host supports it.",
-      "source": {
-        "type": "local",
-        "path": "skills/spec-to-code"
-      },
-      "license": {
-        "spdx": "CC-BY-SA-4.0",
-        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/skills/spec-to-code/LICENSE",
-        "notes": "Adapted from Trail of Bits / Omar Inuwa under the same license; upstream revision and modifications are recorded in NOTICE.md."
       }
     },
     {
       "name": "handoff-prompt",
-      "description": "Write a self-contained kickoff prompt that hands the current work to a fresh agent with no memory of the conversation, checked with a cold-read test.",
       "source": {
         "type": "local",
         "path": "skills/handoff-prompt"
@@ -140,29 +100,10 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      },
-      "requires": [
-        "cold-review"
-      ]
-    },
-    {
-      "name": "plan-review",
-      "description": "Review a proposed plan against the original user request and repository files with zero-memory reviewers, then revise the plan and report a disposition for each finding.",
-      "source": {
-        "type": "local",
-        "path": "skills/plan-review"
-      },
-      "license": {
-        "spdx": "MIT",
-        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      },
-      "requires": [
-        "cold-review"
-      ]
+      }
     },
     {
       "name": "cold-review",
-      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus other installed claude, codex, or agy CLIs when COLD_REVIEW_CLI=auto, via a bundled stdlib Python runner.",
       "source": {
         "type": "local",
         "path": "skills/cold-review"
@@ -174,7 +115,6 @@
     },
     {
       "name": "dual-plan",
-      "description": "Generate independent, unanchored plans from the lead agent and other installed CLIs when COLD_REVIEW_CLI=auto (or a zero-memory subagent), verify claims against repo files, and synthesize one plan; manual-only.",
       "source": {
         "type": "local",
         "path": "skills/dual-plan"
@@ -182,10 +122,7 @@
       "license": {
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
-      },
-      "requires": [
-        "cold-review"
-      ]
+      }
     },
     {
       "name": "data-visualization",
