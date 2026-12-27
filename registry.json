@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-27",
   "skills": [
     {
       "name": "writing-for-agents",
@@ -162,7 +162,7 @@
     },
     {
       "name": "cold-review",
-      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in COLD_REVIEW_CLI, each with an explicit model.",
+      "description": "Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus other installed claude, codex, or agy CLIs when COLD_REVIEW_CLI=auto, via a bundled stdlib Python runner.",
       "source": {
         "type": "local",
         "path": "skills/cold-review"
@@ -171,6 +171,21 @@
         "spdx": "MIT",
         "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
       }
+    },
+    {
+      "name": "dual-plan",
+      "description": "Generate independent, unanchored plans from the lead agent and other installed CLIs when COLD_REVIEW_CLI=auto (or a zero-memory subagent), verify claims against repo files, and synthesize one plan; manual-only.",
+      "source": {
+        "type": "local",
+        "path": "skills/dual-plan"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/LiuXilin-Frankie/skills-registry-frankie/blob/main/LICENSE"
+      },
+      "requires": [
+        "cold-review"
+      ]
     },
     {
       "name": "data-visualization",

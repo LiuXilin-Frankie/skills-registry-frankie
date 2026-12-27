@@ -1,6 +1,6 @@
 # Skill Catalog
 
-The archive records 14 skills: 8 maintained in this repository under [skills/](../skills/) and 6 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
+The archive records 15 skills: 9 maintained in this repository under [skills/](../skills/) and 6 third-party skills pinned to an upstream commit. This catalog summarizes [registry.json](../registry.json), which is the authoritative source. Third-party skill files are not copied into this repository; the installer downloads them at the pinned commit.
 
 | Skill | Description | Source | Pinned commit | License | Last source review |
 | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,8 @@ The archive records 14 skills: 8 maintained in this repository under [skills/](.
 | [`spec-to-code`](../skills/spec-to-code/SKILL.md) | Audit specifications against implementation with requirement-to-code evidence, undocumented behavior checks, explicit coverage gaps, and independent review when the host supports it. | This repository | — | [CC-BY-SA-4.0](../skills/spec-to-code/LICENSE) | — |
 | [`handoff-prompt`](../skills/handoff-prompt/SKILL.md) | Write a self-contained kickoff prompt that hands the current work to a fresh agent with no memory of the conversation, checked with a cold-read test. | This repository | — | [MIT](../LICENSE) | — |
 | [`plan-review`](../skills/plan-review/SKILL.md) | Review a proposed plan against the original user request and repository files with zero-memory reviewers, then revise the plan and report a disposition for each finding. | This repository | — | [MIT](../LICENSE) | — |
-| [`cold-review`](../skills/cold-review/SKILL.md) | Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus the extra reviewers configured in `COLD_REVIEW_CLI`, each with an explicit model. | This repository | — | [MIT](../LICENSE) | — |
+| [`cold-review`](../skills/cold-review/SKILL.md) | Run a zero-memory review of a plan, document, prompt, or finished code change with a fresh same-tool subagent plus other installed `claude`, `codex`, or `agy` CLIs when `COLD_REVIEW_CLI=auto`, via a bundled stdlib Python runner. | This repository | — | [MIT](../LICENSE) | — |
+| [`dual-plan`](../skills/dual-plan/SKILL.md) | Generate independent, unanchored plans from the lead agent and other installed CLIs when `COLD_REVIEW_CLI=auto` (or a zero-memory subagent), verify claims against repo files, and synthesize one plan; manual-only. | This repository | — | [MIT](../LICENSE) | — |
 | [`data-visualization`](https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/data/skills/data-visualization/SKILL.md) | Select chart types and build Python visualizations with Matplotlib, Seaborn, and Plotly, including color palettes, layout, and accessibility checks. | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | `93a4bd1` | [Apache-2.0](https://github.com/anthropics/knowledge-work-plugins/blob/main/LICENSE) | 2026-12-06 |
 | [`lightweight-charts`](https://github.com/tradingview/lightweight-charts/blob/5d84360515191a2ca12df9f847b386433b2f88c3/.github/skills/lightweight-charts/SKILL.md) | Build interactive HTML5 canvas financial charts with TradingView Lightweight Charts v5, covering candlesticks, time and price scales, panes, markers, whitespace gaps, and streaming updates. | [tradingview/lightweight-charts](https://github.com/tradingview/lightweight-charts) | `5d84360` | [Apache-2.0](https://github.com/tradingview/lightweight-charts/blob/master/LICENSE) | 2026-12-06 |
 
@@ -23,6 +24,8 @@ The review date records the last manual review of an upstream skill. For `code-r
 
 `spec-to-code` is a self-contained adaptation of Trail of Bits' `spec-to-code-compliance`. It keeps upstream attribution and CC-BY-SA-4.0; see [NOTICE.md](../skills/spec-to-code/NOTICE.md). The rest of this repository is MIT-licensed.
 
-`plan-review`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` require `cold-review`; all are in the archive, so a full install includes the dependency.
+`plan-review`, `dual-plan`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` require `cold-review`; all are in the archive, so a full install includes the dependency.
+
+The `dual-plan` workflow and the deterministic runner guardrails in `cold-review` draw design inspiration from [`KKKKhazix/khazix-skills`](https://github.com/KKKKhazix/khazix-skills) (`agent-cast`, MIT), re-implemented independently for strict read-only isolation and `COLD_REVIEW_CLI` opt-in control.
 
 For task selection, dependencies, runtime requirements, and first-use setup, see the [skill map](../skill_maps.md). For installation, follow the [installation workflow](installation.md). Maintain this catalog alongside registry changes, following the [maintenance workflow](maintenance.md#maintenance-workflow). Do not synchronize it into `README.md`.

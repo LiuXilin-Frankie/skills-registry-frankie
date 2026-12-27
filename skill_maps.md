@@ -21,6 +21,7 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 12. Run a cold review of a document or finished code
 13. Create general Python data visualizations
 14. Build interactive financial market charts
+15. Generate independent plans from multiple models
 
 ### 1. Write agent instructions, skills, and agent-facing documents
 
@@ -130,12 +131,12 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 
 - Skill: `cold-review`
 - Source: [skills/cold-review](skills/cold-review/SKILL.md)
-- Use for: Having zero-memory reviewers check a document, a prompt, or the finished code of an approved plan. `plan-review`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` run their reviews through it. Use `code-review` for a review against repository standards and an issue-tracker specification.
-- Requirements: A fresh read-only subagent in the active tool. If the host (for example some GitHub Copilot setups) cannot start one, the skill stops and tells the user instead of self-reviewing.
-- Extra reviewers: Off by default. Set `COLD_REVIEW_CLI` on a machine to a comma-separated list of `<cli>:<model>[:<effort>]` entries, for example `codex:<model>:high,claude:<model>`. Each entry adds one reviewer and needs that CLI installed and authenticated. An entry without a model, or with an effort its CLI cannot set, is skipped and reported.
-- Setup: The installer prints the current setting at the end of each run. Ask the agent to "use cold-review to check my reviewer setup" to see where the variable is set, change it after confirmation, and test every reviewer with a one-sentence call.
-- Data scope: Each entry sends the reviewed material and the files its reviewer reads to that CLI's provider. Leave the variable unset on machines whose content must stay with one provider.
-- Output: One report per reviewer, kept separate, with the points of disagreement and every skipped or failed reviewer.
+- Use for: Having zero-memory reviewers check a document, a prompt, or the finished code of an approved plan. `plan-review`, `dual-plan`, `handoff-prompt`, `doc-coauthoring`, and `quant-trading-model-doc` run their reviews through it. Use `code-review` for a review against repository standards and an issue-tracker specification.
+- Requirements: A fresh read-only subagent in the active tool, plus Python 3 (standard library only; use `python` or `py -3` on Windows) for the bundled runner `scripts/cold_review.py`. If the host (for example some GitHub Copilot setups) cannot start a fresh subagent, the skill stops and tells the user instead of self-reviewing. If Python 3 is unavailable on a machine, build the packet manually, run the same-tool subagent, and—only when `COLD_REVIEW_CLI=auto`—follow the `Run without Python` fallback commands in `SKILL.md`.
+- Extra reviewers: Off by default. Set `COLD_REVIEW_CLI=auto` on a personal machine to discover installed CLIs among `claude`, `codex`, and `agy`, skip the current host (`--me`), and run the remaining installed CLIs in parallel using each CLI's own configured default model and effort. Any other non-empty value (including legacy `<cli>:<model>[:<effort>]` strings) exits `1` with a migration message. The runner enforces hard read-only flags, `cwd` set to the workspace, packet text on stdin, recursion protection (`COLD_REVIEW_ACTIVE`), a 10-minute default timeout (`COLD_REVIEW_TIMEOUT`) with process-group cleanup, and a 60-second heartbeat.
+- Setup: The installer prints the current setting at the end of each run. Ask the agent to "use cold-review to check my reviewer setup" to see whether `COLD_REVIEW_CLI` is set to `auto` or unset, change it after confirmation, and test every installed CLI with a one-sentence call (`COLD_REVIEW_CLI=auto python3 .../cold_review.py test` from a neutral non-git directory).
+- Data scope: When `COLD_REVIEW_CLI=auto` is set, every installed supported CLI (`claude`, `codex`, `agy`) other than the host—including any supported CLI installed later—receives the reviewed material and the workspace files it reads. Leave `COLD_REVIEW_CLI` unset on work machines whose content must stay with one provider; the runner exits cleanly without scanning the machine or sending data externally. Untracked files are listed as paths by default and included only when explicitly passed via `--include-file`.
+- Output: One report per reviewer, kept separate, with the points of disagreement and every failed, skipped-self, or missing CLI (plus any exit-1 configuration error).
 - Example prompt: "Use cold-review on the finished change against the plan I approved, and show me each reviewer's findings."
 
 ### 13. Create general Python data visualizations
@@ -154,3 +155,13 @@ This file maps common tasks to the skills used to perform them. For sources, pin
 - Notes: Collapses non-trading session gaps natively on the time axis and encodes intentional missing intervals with whitespace points (`{ time }` without `value`) instead of `NaN`.
 - Scope: 2D canvas time-series charts only; does not cover Python Matplotlib figures, matrix heatmaps, or 3D volatility surfaces. Paths in the skill's upstream repo lookup table are absent in a standalone install; rely on its bundled v5 recipes.
 - Example prompt: "Use lightweight-charts to generate a standalone HTML candlestick and volume chart for this intraday OHLCV dataset, with trade markers and whitespace points for missing bars."
+
+### 15. Generate independent plans from multiple models
+
+- Skill: `dual-plan`
+- Source: [skills/dual-plan](skills/dual-plan/SKILL.md)
+- Use for: Producing genuinely independent, unanchored plans when the direction is open, multiple architectures exist, or design mistakes are costly. Use `grilling` to resolve open questions with the user first, and `plan-review` to audit a drafted plan before approval.
+- Requirements: The `cold-review` skill and Python 3 (standard library only; `python` or `py -3` on Windows). When `COLD_REVIEW_CLI=auto` is set, runs every other installed supported CLI in parallel via `../cold-review/scripts/cold_review.py` using each CLI's default model. When `COLD_REVIEW_CLI` is unset (such as a Copilot-only work machine), invalid (exit `1`), or finds no working external CLIs (exit `2`), falls back to one fresh zero-memory read-only same-tool subagent.
+- Invocation and tool limits: Intended for explicit manual invocation only. `SKILL.md` sets `disable-model-invocation: true` (supported by Claude Code, GitHub Copilot, and Google Antigravity, though Copilot and Antigravity skill loading remain pending end-to-end verification in [installation.md](docs/installation.md#pending-verification)). OpenAI Codex ignores `disable-model-invocation` in `SKILL.md` frontmatter and relies on the narrow description wording rather than a tool-specific sidecar file.
+- Cost and workflow note: After verifying and synthesizing the plans, the resulting plan still passes through `plan-review` before user approval, so machines with `COLD_REVIEW_CLI=auto` make two external calls per planned task unless the user declines the second external call.
+- Example prompt: "Use dual-plan to generate independent plans for refactoring our option volatility calibration pipeline, verify the claims against the codebase, and synthesize one unified plan showing where the approaches diverged."

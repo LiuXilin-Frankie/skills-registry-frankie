@@ -12,24 +12,23 @@ Non-trivial work follows four stages. Global instructions enforce the gates; ski
 flowchart TD
     U1(["User: state goal or request"]) --> M1["Agent: inspect repo & data (read-only)"]
 
-    subgraph S1["Stage 1: Clarify & Specify"]
-        M1 --> D1{"Requirements & assumptions clear?"}
-        D1 -- "No / open decisions" --> GR["grilling: stress-test assumptions with User"]
-        D1 -- "Yes" --> D2{"Model change or major spec?"}
-        GR --> D2
-        D2 -- "Yes" --> DOC["quant-trading-model-doc / doc-coauthoring: write or update doc"]
-        DOC --> CR_DOC["cold-review: zero-memory cold-read test"]
-        CR_DOC --> U_DOC{"User approves doc?"}
-        U_DOC -- "Revise" --> DOC
+    subgraph S1["Stage 1: Define What (Requirements & Specs)"]
+        M1 --> D1{"Needs clarification or a spec?"}
+        D1 -- "Unclear goals" --> GR["grilling: stress-test goals & trade-offs with User"]
+        D1 -- "Model / spec change" --> DOC["quant-trading-model-doc / doc-coauthoring: update spec (cold-read & User approval before model edits)"]
     end
 
-    D2 -- "No" --> PL
-    U_DOC -- "Approved" --> PL
+    D1 -- "Already clear" --> D2
+    GR --> D2
+    DOC --> D2
 
-    subgraph S2["Stage 2: Plan & Gate"]
-        PL["Agent: draft implementation plan"] --> PR["plan-review (global.md gate)"]
-        PR --> CR1["cold-review: fresh subagent + optional COLD_REVIEW_CLI (read-only)"]
-        CR1 --> U2{"User approves plan?"}
+    subgraph S2["Stage 2: Plan How (Approach & Gate)"]
+        D2{"Need two independent approaches?"}
+        D2 -- "Yes (manual)" --> DP["dual-plan: independent Plan A + external/subagent Plan B -> verify & synthesize"]
+        D2 -- "No" --> PL["Agent: draft implementation plan"]
+        DP --> PR["plan-review -> cold-review (global.md gate, optional COLD_REVIEW_CLI=auto)"]
+        PL --> PR
+        PR --> U2{"User approves plan?"}
         U2 -- "Revise" --> PL
     end
 
@@ -105,6 +104,7 @@ Skills are loaded on demand, so they cost nothing until a task calls for one. Th
    - `grilling`: stress-test a plan or idea with hard questions.
    - `plan-review`: have zero-memory reviewers check a plan before I approve it.
    - `socratic-tutor`: learn a topic through questions, and get assessed on it.
+   - `dual-plan`: generate independent plans from two models, verify claims, and synthesize one (manual-only).
 2. Write documents
    - `doc-coauthoring`: restructure or draft specs and decision documents without losing content.
    - `quant-trading-model-doc`: document a quant trading model before changing it.
@@ -140,7 +140,7 @@ powershell -ExecutionPolicy Bypass -File install\install.ps1 -DryRun
 powershell -ExecutionPolicy Bypass -File install\install.ps1
 ```
 
-The installer asks which tools to manage, prints every planned change, and waits for confirmation. It needs no Node.js, Python, or git. At the end it shows which extra reviewers `cold-review` will use.
+The installer asks which tools to manage, prints every planned change, and waits for confirmation. It needs no Node.js, Python, or git. At the end it shows whether `COLD_REVIEW_CLI` is enabled (`auto`) or unset.
 
 One warning: the archive fully owns the skills, instructions, and rules of each selected tool. Anything not in the archive is removed, after a backup. Read the [installation guide](docs/installation.md) before the first run.
 

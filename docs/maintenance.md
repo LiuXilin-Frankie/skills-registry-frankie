@@ -60,7 +60,10 @@ The maintainer machine needs Python 3; no third-party packages are used. Run aft
 
 ```bash
 python3 scripts/check.py
+python3 -B -m unittest discover -s skills/cold-review/tests -p 'test_*.py'
 ```
+
+Use `-B` when running unit tests inside the repository so Python does not leave `__pycache__/` directories that `install/install.sh` or `install/install.ps1` would copy into user tool directories.
 
 The check validates the top-level layout, the registry (names, sources, pinned commits, licenses, dependencies, and agreement with `skills/` and the catalog), `targets.json`, rule frontmatter, that `dist/` matches a fresh build, and the syntax of `install/install.sh`. When the installer or targets change, also run a dry run against a scratch home directory:
 
