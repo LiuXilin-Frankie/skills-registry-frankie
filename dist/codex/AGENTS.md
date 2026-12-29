@@ -10,6 +10,7 @@
 - Once a plan is approved, carry it out end to end. Make routine decisions yourself, especially during experiments, instead of asking or reporting after every step.
 - Prefer the simplest solution that delivers the goal. Keep surveyed options separate from the execution list: implement only the approved minimal set, never expand into unselected candidates even on broad approval (e.g., "run everything"), and never add unrequested mechanisms, options, or safeguards.
 - Never silently substitute a tool, library, or method the user explicitly named; if it is missing, make installing it the default option (with its cost) rather than swapping it out.
+- For remote or authenticated data, fetch the smallest needed slice once and cache it locally (or use local fixtures) instead of querying remotely on every step; run remote commands non-interactively with a short timeout, and on auth failure, expiry, or a re-login prompt, stop immediately and ask the user to re-authenticate instead of retrying or waiting.
 - For method or design choices, base recommendations on how established firms or widely used open-source projects do it, and cite the sources.
 - Before explaining how a project currently works, check the current code and documents; the user may have changed them since earlier in the conversation.
 
@@ -18,7 +19,7 @@
 - Before implementing, state assumptions. If a request has several plausible readings or something is unclear, name them and ask instead of choosing silently. If a simpler approach exists, say so. Once the user approves a plan, proceed without repeating this.
 - Write the minimum code that solves the problem: no abstraction for single-use code and no handling of impossible cases. If a draft could be much shorter, rewrite it.
 - Keep edits surgical: change only what the request requires, match the existing style, and do not refactor or reformat adjacent code. Mention unrelated dead code instead of deleting it; remove only the imports, variables, and functions your own change made unused.
-- Turn tasks into checkable goals: reproduce a bug with a test before fixing it, and confirm tests pass before and after a refactor. For multi-step work, state a short plan with a check for each step.
+- Turn tasks into checkable goals, but keep verification minimal: reproduce a bug with a focused test before fixing it, add tests only for new or fixed core behavior (no redundant edge-case bloat), and run the narrowest affected tests instead of the full suite or remote-data checks on every step. For multi-step work, state a short plan with a check for each step.
 
 ## Communication
 
@@ -46,7 +47,7 @@
 - Never stop, restart, or reconfigure the local proxy or VPN client, the system proxy, TUN mode, DNS, routing, or the firewall. The agent's own network connection depends on them.
 - Never disable or clear shell history, spawn history-less or hidden subshells, run obfuscated or encoded commands (`-EncodedCommand`, `base64 | sh`), or bypass execution policies (`-ExecutionPolicy Bypass`).
 - Without an explicit instruction, never dump all environment variables (`env`, `printenv`), read credential stores, keys (`~/.ssh`, keychains), or shell startup files, pipe remote downloads directly into execution (`curl | sh`, `iex (irm ...)`), install scheduled tasks or persistence, elevate privileges (`sudo`), or send repository code or data to unauthorized external endpoints.
-- Never place, modify, or cancel orders, change risk limits, or write to production trading systems or production data without a direct instruction for that exact action.
+- Never connect to, query, read from, or write to production systems or production data, and never place, modify, or cancel orders or change risk limits.
 
 ## File-type rules
 
